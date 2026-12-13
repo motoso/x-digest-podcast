@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""Generate feed.xml (RSS 2.0 + iTunes) and index.html from episodes.json.
+
+Usage: python3 build_feed.py
+"""
+import datetime as dt
+import html
+import json
+import os
+import re
+from email.utils import format_datetime
+from xml.sax.saxutils import escape
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+BASE_URL = "https://motoso.github.io/x-digest-podcast/"
+FEED_URL = BASE_URL + "feed.xml"
+COVER_URL = BASE_URL + "cover.png"
+JST = dt.timezone(dt.timedelta(hours=9))
+
+SHOW = {
+    "title": "毎朝Xダイジェスト（AI・テクノロジー・数学）",
+    "description": "毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。",
+    "author": "motoso",
+    "language": "ja",
+}
+
+URL_RE = re.compile(r"https?://[^\s<>\"'）)]+")
+
+
+def load_episodes():
+    path = os.path.join(ROOT, "episodes.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        eps = json.load(f)
+    eps.sort(key=lambda e: e["date"], reverse=True)
+    return eps
+
+
+def save_episodes(eps):
+    eps.sort(key=lambda e: e["date"], reverse=True)
+    with open(os.path.join(ROOT, "episodes.json"), "w", encoding="utf-8") as f:
+        json.dump(eps, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def hms(seconds):
+    s = int(round(float(seconds)))
+    return f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}"
+
+
+def pub_datetime(ep):
+    if ep.get("pub_datetime"):
+        d = dt.datetime.fromisoformat(ep["pub_datetime"])
+        return d if d.tzinfo else d.replace(tzinfo=JST)
+    d = dt.date.fromisoformat(ep["date"])
+    return dt.datetime(d.year, d.month, d.day, 7, 0, 0, tzinfo=JST)
+
+
+def rfc2822_jst(d):
+    return format_datetime(d.astimezone(JST))
+
+
+def notes_to_html(text):
+    """Plain-text show notes -> HTML (blank line = paragraph, URLs become links)."""
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
+    out = []
+    for b in blocks:
+        esc = html.escape(b, quote=False)
+        esc = URL_RE.sub(lambda m: f'<a href="{m.group(0)}">{m.group(0)}</a>', esc)
+        esc = esc.replace("\n", "<br/>")
+        out.append(f"<p>{esc}</p>")
+    return "\n".join(out)
+
+
+def cdata(s):
+    return "<![CDATA[" + s.replace("]]>", "]]]]><![CDATA[>") + "]]>"
+
+
+def episode_url(ep):
+    return f"{BASE_URL}episodes/{ep['date']}.mp3"
+
+
+def build_feed(eps):
+    items = []
+    for ep in eps:
+        desc_html = ep.get("description_html") or notes_to_html(ep.get("description", ""))
+        items.append(f"""    <item>
+      <title>{escape(ep['title'])}</title>
+      <link>{BASE_URL}#{escape(ep['date'])}</link>
+      <guid isPermaLink="false">{escape(ep.get('guid') or 'x-digest-podcast-' + ep['date'])}</guid>
+      <pubDate>{rfc2822_jst(pub_datetime(ep))}</pubDate>
+      <description>{cdata(desc_html)}</description>
+      <content:encoded>{cdata(desc_html)}</content:encoded>
+      <enclosure url="{escape(episode_url(ep))}" length="{int(ep['bytes'])}" type="audio/mpeg"/>
+      <itunes:title>{escape(ep['title'])}</itunes:title>
+      <itunes:duration>{hms(ep['duration'])}</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="{COVER_URL}"/>
+    </item>""")
+    last_build = rfc2822_jst(pub_datetime(eps[0])) if eps else rfc2822_jst(dt.datetime.now(JST))
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{escape(SHOW['title'])}</title>
+    <link>{BASE_URL}</link>
+    <atom:link href="{FEED_URL}" rel="self" type="application/rss+xml"/>
+    <description>{escape(SHOW['description'])}</description>
+    <language>{SHOW['language']}</language>
+    <lastBuildDate>{last_build}</lastBuildDate>
+    <generator>build_feed.py</generator>
+    <itunes:author>{escape(SHOW['author'])}</itunes:author>
+    <itunes:summary>{escape(SHOW['description'])}</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="{COVER_URL}"/>
+    <itunes:category text="Technology"/>
+    <image>
+      <url>{COVER_URL}</url>
+      <title>{escape(SHOW['title'])}</title>
+      <link>{BASE_URL}</link>
+    </image>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+    with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
+
+
+def build_index(eps):
+    cards = []
+    for i, ep in enumerate(eps):
+        desc_html = ep.get("description_html") or notes_to_html(ep.get("description", ""))
+        d = pub_datetime(ep).astimezone(JST)
+        cards.append(f"""    <article class="episode" id="{html.escape(ep['date'])}">
+      <div class="meta">{d:%Y/%m/%d} ・ {hms(ep['duration'])} ・ {int(ep['bytes']) / 1048576:.1f} MB</div>
+      <h2>{html.escape(ep['title'])}</h2>
+      <audio controls preload="{'metadata' if i == 0 else 'none'}" src="episodes/{html.escape(ep['date'])}.mp3"></audio>
+      <details {'open' if i == 0 else ''}>
+        <summary>ショーノート</summary>
+        <div class="notes">{desc_html}</div>
+      </details>
+      <a class="dl" href="episodes/{html.escape(ep['date'])}.mp3" download>MP3をダウンロード</a>
+    </article>""")
+    if not cards:
+        cards.append('    <p class="empty">エピソードはまだありません。</p>')
+    page = f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(SHOW['title'])}</title>
+<meta name="description" content="{html.escape(SHOW['description'], quote=True)}">
+<link rel="alternate" type="application/rss+xml" title="{html.escape(SHOW['title'], quote=True)}" href="feed.xml">
+<link rel="icon" href="cover.png">
+<style>
+  :root {{ --bg:#0a0d1a; --card:#121729; --line:#232b45; --text:#e8ecf7; --muted:#9aa6c4; --accent:#5aaaff; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; background:radial-gradient(1200px 600px at 10% -10%, #1a2450 0%, transparent 60%), radial-gradient(900px 500px at 110% 20%, #2a1640 0%, transparent 60%), var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif; line-height:1.7; }}
+  main {{ max-width:860px; margin:0 auto; padding:40px 20px 80px; }}
+  header {{ display:flex; gap:24px; align-items:center; flex-wrap:wrap; margin-bottom:28px; }}
+  header img {{ width:160px; height:160px; border-radius:24px; box-shadow:0 10px 40px rgba(0,0,0,.5); }}
+  h1 {{ font-size:1.7rem; margin:0 0 6px; }}
+  .sub {{ color:var(--muted); margin:0; }}
+  section, article {{ background:rgba(18,23,41,.85); border:1px solid var(--line); border-radius:18px; padding:22px 24px; margin-bottom:20px; }}
+  h2 {{ font-size:1.15rem; margin:4px 0 12px; }}
+  .feedrow {{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }}
+  code.feed {{ flex:1 1 320px; background:#0b0f1e; border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:.95rem; word-break:break-all; color:#bfe0ff; }}
+  button, .btn {{ background:var(--accent); color:#06101f; border:0; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; font-size:.95rem; text-decoration:none; }}
+  button:active {{ transform:translateY(1px); }}
+  ol.how {{ padding-left:1.3em; margin:12px 0; }}
+  ol.how li {{ margin:6px 0; }}
+  .meta {{ color:var(--muted); font-size:.9rem; }}
+  audio {{ width:100%; margin:6px 0 12px; }}
+  details summary {{ cursor:pointer; color:var(--accent); }}
+  .notes a {{ color:var(--accent); word-break:break-all; }}
+  .dl {{ display:inline-block; margin-top:10px; color:var(--muted); font-size:.9rem; }}
+  footer {{ color:var(--muted); font-size:.85rem; text-align:center; margin-top:30px; }}
+  footer a {{ color:var(--muted); }}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="cover.png" alt="X Digest Podcast カバーアート" width="160" height="160">
+    <div>
+      <h1>{html.escape(SHOW['title'])}</h1>
+      <p class="sub">{html.escape(SHOW['description'])}</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>ポッドキャストをサブスクする</h2>
+    <div class="feedrow">
+      <code class="feed" id="feedurl">{FEED_URL}</code>
+      <button id="copybtn" type="button">RSS URLをコピー</button>
+    </div>
+    <ol class="how">
+      <li><strong>Apple Podcasts</strong>：アプリの「ライブラリ」→「URLで番組をフォロー…」に上のURLを貼り付けます。</li>
+      <li><strong>Pocket Casts</strong>：検索画面に上のURLを貼り付けると番組が表示されるので「購読」します。</li>
+      <li><strong>Overcast</strong>：「＋」→「Add URL」に上のURLを貼り付けます。</li>
+    </ol>
+    <p style="margin-bottom:0"><a class="btn" href="feed.xml">feed.xml を開く</a></p>
+  </section>
+
+  <h2 style="margin:28px 4px 14px">エピソード一覧（{len(eps)}件）</h2>
+{chr(10).join(cards)}
+
+  <footer>RSS: <a href="feed.xml">{FEED_URL}</a></footer>
+</main>
+<script>
+document.getElementById('copybtn').addEventListener('click', async function () {{
+  var url = document.getElementById('feedurl').textContent.trim();
+  try {{ await navigator.clipboard.writeText(url); }}
+  catch (e) {{
+    var t = document.createElement('textarea'); t.value = url; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); document.body.removeChild(t);
+  }}
+  var b = this, old = b.textContent; b.textContent = 'コピーしました ✓';
+  setTimeout(function () {{ b.textContent = old; }}, 1800);
+}});
+</script>
+</body>
+</html>
+"""
+    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+
+
+def build_all():
+    eps = load_episodes()
+    build_feed(eps)
+    build_index(eps)
+    return eps
+
+
+if __name__ == "__main__":
+    eps = build_all()
+    print(f"built feed.xml and index.html ({len(eps)} episodes)")

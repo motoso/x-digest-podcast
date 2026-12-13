@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>毎朝Xダイジェスト（AI・テクノロジー・数学）</title>
+    <link>https://motoso.github.io/x-digest-podcast/</link>
+    <atom:link href="https://motoso.github.io/x-digest-podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。</description>
+    <language>ja</language>
+    <lastBuildDate>Sun, 13 Dec 2026 07:00:00 +0900</lastBuildDate>
+    <generator>build_feed.py</generator>
+    <itunes:author>motoso</itunes:author>
+    <itunes:summary>毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://motoso.github.io/x-digest-podcast/cover.png"/>
+    <itunes:category text="Technology"/>
+    <image>
+      <url>https://motoso.github.io/x-digest-podcast/cover.png</url>
+      <title>毎朝Xダイジェスト（AI・テクノロジー・数学）</title>
+      <link>https://motoso.github.io/x-digest-podcast/</link>
+    </image>
+    <item>
+      <title>2026/12/13 Xダイジェスト：AI圧縮レポート・ハサビスのAGI論・Claude製3Dアニメ・ローカルLLM実用化</title>
+      <link>https://motoso.github.io/x-digest-podcast/#2026-12-13</link>
+      <guid isPermaLink="false">x-digest-podcast-2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 07:00:00 +0900</pubDate>
+      <description><![CDATA[<p>Xのホームタイムラインとブックマークから、AI・テクノロジーまわりの重要トピックを5件に絞ってお届けします。</p>
+<p>1. AI同士の議論を前提にした「圧縮レポート」<br/>生成AIに「AI同士が議論する前提でレポートを書いて」と指示すると、非常に高密度に圧縮された文章が出力されたという実験報告です。少子化をテーマに、出生率低下の要因や現金給付の効果、Acemoglu–RestrepoやJonesの議論まで凝縮されています。<br/>出典: <a href="https://x.com/fladdict/status/2132028548445769814">https://x.com/fladdict/status/2132028548445769814</a><br/>（引用元: <a href="https://x.com/fladdict/status/2131975054561071230">https://x.com/fladdict/status/2131975054561071230</a> ）</p>
+<p>2. 「新しい問題を発明できるか」— ハサビス氏のAGI論とリーマン予想<br/>デミス・ハサビス氏の「今のAIは問題を解けても新しい問題を発明できないのでまだAGIではない」「リーマン予想は証明するより問題として提案するほうが難しい」という趣旨の発言に対し、@EMostaque が「これがAGIならASIは何になるのか」と問いかけた投稿です。<br/>出典: <a href="https://x.com/EMostaque/status/2132028349233123710">https://x.com/EMostaque/status/2132028349233123710</a></p>
+<p>3. AI生成動画なしでコードから作られた25分の3Dアニメ「Gus &amp; Spark」<br/>Opus 5.5 MAXが15時間以上かけて34,000行のコードを書き上げ、25分の3Dアニメエピソードを制作したという報告です。消費トークンは9.86億、API換算で約370ドルとしています。<br/>出典: <a href="https://x.com/ziwenxu_/status/2111212505947357651">https://x.com/ziwenxu_/status/2111212505947357651</a></p>
+<p>4. ローカルLLMの実用化：翻訳アプリと確定申告<br/>0.8BのPLaMo 3 TranslateをVM内で動かしてトークン消費なしの翻訳アプリを作らせた事例と、Qwen4-35B-A3B級のローカルモデルなら財務情報をクラウドに出さずに確定申告まで任せられるのでは、という考察の2件です。<br/>出典: <a href="https://x.com/inuro/status/2119179041559523617">https://x.com/inuro/status/2119179041559523617</a><br/>出典: <a href="https://x.com/rootport/status/2132028425590210821">https://x.com/rootport/status/2132028425590210821</a></p>
+<p>5. インフラ・セキュリティまわりの話題2件<br/>無操作でConoHa VPSのメールサーバーが削除されたという報告と、楽天証券のテスト環境における本番データ管理・情報流出規模に言及する投稿です（いずれも投稿者の主張であり、一次情報での裏取りはしていません）。<br/>出典: <a href="https://x.com/tmhr94/status/2132001125561721327">https://x.com/tmhr94/status/2132001125561721327</a><br/>出典: <a href="https://x.com/PageTurner_and/status/2131728505285337233">https://x.com/PageTurner_and/status/2131728505285337233</a></p>]]></description>
+      <content:encoded><![CDATA[<p>Xのホームタイムラインとブックマークから、AI・テクノロジーまわりの重要トピックを5件に絞ってお届けします。</p>
+<p>1. AI同士の議論を前提にした「圧縮レポート」<br/>生成AIに「AI同士が議論する前提でレポートを書いて」と指示すると、非常に高密度に圧縮された文章が出力されたという実験報告です。少子化をテーマに、出生率低下の要因や現金給付の効果、Acemoglu–RestrepoやJonesの議論まで凝縮されています。<br/>出典: <a href="https://x.com/fladdict/status/2132028548445769814">https://x.com/fladdict/status/2132028548445769814</a><br/>（引用元: <a href="https://x.com/fladdict/status/2131975054561071230">https://x.com/fladdict/status/2131975054561071230</a> ）</p>
+<p>2. 「新しい問題を発明できるか」— ハサビス氏のAGI論とリーマン予想<br/>デミス・ハサビス氏の「今のAIは問題を解けても新しい問題を発明できないのでまだAGIではない」「リーマン予想は証明するより問題として提案するほうが難しい」という趣旨の発言に対し、@EMostaque が「これがAGIならASIは何になるのか」と問いかけた投稿です。<br/>出典: <a href="https://x.com/EMostaque/status/2132028349233123710">https://x.com/EMostaque/status/2132028349233123710</a></p>
+<p>3. AI生成動画なしでコードから作られた25分の3Dアニメ「Gus &amp; Spark」<br/>Opus 5.5 MAXが15時間以上かけて34,000行のコードを書き上げ、25分の3Dアニメエピソードを制作したという報告です。消費トークンは9.86億、API換算で約370ドルとしています。<br/>出典: <a href="https://x.com/ziwenxu_/status/2111212505947357651">https://x.com/ziwenxu_/status/2111212505947357651</a></p>
+<p>4. ローカルLLMの実用化：翻訳アプリと確定申告<br/>0.8BのPLaMo 3 TranslateをVM内で動かしてトークン消費なしの翻訳アプリを作らせた事例と、Qwen4-35B-A3B級のローカルモデルなら財務情報をクラウドに出さずに確定申告まで任せられるのでは、という考察の2件です。<br/>出典: <a href="https://x.com/inuro/status/2119179041559523617">https://x.com/inuro/status/2119179041559523617</a><br/>出典: <a href="https://x.com/rootport/status/2132028425590210821">https://x.com/rootport/status/2132028425590210821</a></p>
+<p>5. インフラ・セキュリティまわりの話題2件<br/>無操作でConoHa VPSのメールサーバーが削除されたという報告と、楽天証券のテスト環境における本番データ管理・情報流出規模に言及する投稿です（いずれも投稿者の主張であり、一次情報での裏取りはしていません）。<br/>出典: <a href="https://x.com/tmhr94/status/2132001125561721327">https://x.com/tmhr94/status/2132001125561721327</a><br/>出典: <a href="https://x.com/PageTurner_and/status/2131728505285337233">https://x.com/PageTurner_and/status/2131728505285337233</a></p>]]></content:encoded>
+      <enclosure url="https://motoso.github.io/x-digest-podcast/episodes/2026-12-13.mp3" length="4042028" type="audio/mpeg"/>
+      <itunes:title>2026/12/13 Xダイジェスト：AI圧縮レポート・ハサビスのAGI論・Claude製3Dアニメ・ローカルLLM実用化</itunes:title>
+      <itunes:duration>00:08:25</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://motoso.github.io/x-digest-podcast/cover.png"/>
+    </item>
+  </channel>
+</rss>
