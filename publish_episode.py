@@ -96,7 +96,8 @@ def main():
         return
     run(["git", "add", "-A"])
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode != 0:
-        run(["git", "commit", "-m", f"Publish episode {date}"])
+        run(["git", "-c", "user.name=motoso", "-c", "user.email=motoso@users.noreply.github.com",
+             "commit", "-m", f"Publish episode {date}"])
     else:
         print("nothing to commit")
     if not a.no_push:
