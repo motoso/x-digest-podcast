@@ -57,12 +57,27 @@
     <p style="margin-bottom:0"><a class="btn" href="feed.xml">feed.xml を開く</a></p>
   </section>
 
-  <h2 style="margin:28px 4px 14px">エピソード一覧（1件）</h2>
+  <h2 style="margin:28px 4px 14px">エピソード一覧（2件）</h2>
+    <article class="episode" id="2026-12-13-v2">
+      <div class="meta">2026/12/13 ・ 00:08:22 ・ 5.7 MB</div>
+      <h2>2026/12/13 Xダイジェスト（テスト版）：OpenAI数学リポジトリ・JPRS証明書失効・GPT-6.3 Astra・CurrentDojo・ルカンの反論</h2>
+      <audio controls preload="metadata" src="episodes/2026-12-13-v2.mp3"></audio>
+      <details open>
+        <summary>ショーノート</summary>
+        <div class="notes"><p>Xのホームタイムラインとブックマークから、過去24時間の投稿を機械的に絞り込み、一次ソースまで確認した5つのトピックをお届けします（テスト版）。「驚いたか」ではなく「何が確認できて何が未確認か」という軸で整理しています。</p>
+<p>1. OpenAIの数学リポジトリ：拡張リーマン予想・abc予想・シャヌエル予想<br/>12月12日、OpenAIが公開リポジトリに12本の原稿を追加しました。Xでは「解決した」という投稿が2,000件以上のいいねを集めていますが、READMEは原稿を「磨かれた論文ではなく生の研究データ」と呼び、形式化されていない結果には問題があるかもしれないと認めています（形式化済みは全体の約42%）。拡張リーマン予想にはLeanの形式証明が付いていますが、検証できたのは「Leanの公理から定理が導ける」ことであり、書かれた主張が本当にリーマン予想を意味するかの確認や論文の査読は別問題です。10月7日には符号の誤りにより3本の原稿が撤回され、14本が修正されています。<br/>一次ソース: <a href="https://github.com/openai/math/blob/main/history.md#december-12-2026">https://github.com/openai/math/blob/main/history.md#december-12-2026</a><br/>リポジトリREADME: <a href="https://github.com/openai/math">https://github.com/openai/math</a><br/>Xでの話題: <a href="https://x.com/i/status/2131805215082828086">https://x.com/i/status/2131805215082828086</a></p>
+<p>2. JPRS／セコムトラストシステムズのサーバー証明書失効・再発行<br/>セコムトラストシステムズの発行システムが、シリアル番号を作る疑似乱数生成器に起動時刻から決まる値を種として与えていたため、シリアル番号の予測不可能性が失われていました。JPRSは12月13日、2026年11月5日23:00より前に発行された有効なサーバー証明書について、2026年12月19日（土）0:00までに再発行・入れ替えが必要と告知しました。ACME対応版でARI対応クライアントを使っていれば自動更新されますが、手動運用や機器組み込みの証明書は注意が必要です。<br/>JPRS告知: <a href="https://jprs.jp/pubcert/info/notice/20261213-certificate-reissue.html">https://jprs.jp/pubcert/info/notice/20261213-certificate-reissue.html</a><br/>セコムの報告（Mozilla Bugzilla）: <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2096366">https://bugzilla.mozilla.org/show_bug.cgi?id=2096366</a><br/>Xでの告知: <a href="https://x.com/i/status/2131990026447884363">https://x.com/i/status/2131990026447884363</a></p>
+<p>3. GPT-6.3 Astraと公式プロンプト指針<br/>日本語圏で話題の公式プロンプト指針を読み解きます。「人間の指示に従うほど劣化する」という読み方の投稿がありましたが、公式が書いているのは、異議を唱えられたら妥当性で判断すること、障害があれば範囲内でやり方を変えること、不要な指示を一つずつ外して比較評価することです。性能はOpenAIの自社評価と第三者評価を分けて見るべき、という観点で整理しています。<br/>公式プロンプト指針: <a href="https://developers.openai.com/ja-JP/api/docs/guides/latest-model#gpt-6.3-astra-prompting-best-practices">https://developers.openai.com/ja-JP/api/docs/guides/latest-model#gpt-6.3-astra-prompting-best-practices</a><br/>Xでの話題: <a href="https://x.com/i/status/2132029022938988895">https://x.com/i/status/2132029022938988895</a></p>
+<p>4. Current Roboticsの実機ベンチマーク「CurrentDojo」<br/>4種類のロボット・18タスク・1,000回超の実機試行によるベンチマークです。GPT-6.3 Astraの全体成功率は6.2の45.6%から67.8%へ、呼び出しあたりの平均時間は16.88秒から7.42秒へ改善したとされています。一方で、ヒューマノイドの試行回数の少なさなど、数字の読み方には注意が必要です。本来の主張は、卓上アームだけの評価ではモデル間の差が見えにくい、という評価設計の話です。<br/>ブログ: <a href="https://current-robotics.com/blog/currentdojo">https://current-robotics.com/blog/currentdojo</a><br/>試行データ: <a href="https://huggingface.co/datasets/JeffChen2001/currentdojo-recordings">https://huggingface.co/datasets/JeffChen2001/currentdojo-recordings</a><br/>Xでの話題: <a href="https://x.com/i/status/2131779023445594551">https://x.com/i/status/2131779023445594551</a></p>
+<p>5. ヤン・ルカン氏「LLMは行き止まり」発言の整理と反論<br/>ルカン氏は、自分が言ったのは「人間レベルの知能への道としてLLMは行き止まりか脇道」であり、数学やコーディングで機能しないとは言っていない、と整理しています。出力を自動評価できる領域では機械が自己試行で人間を超えられる、とも書いています。今日のOpenAIのLean検証やロボット評価と重ねて考察します。<br/>出典: <a href="https://x.com/ylecun/status/2131887857388433575">https://x.com/ylecun/status/2131887857388433575</a></p></div>
+      </details>
+      <a class="dl" href="episodes/2026-12-13-v2.mp3" download>MP3をダウンロード</a>
+    </article>
     <article class="episode" id="2026-12-13">
       <div class="meta">2026/12/13 ・ 00:08:25 ・ 3.9 MB</div>
       <h2>2026/12/13 Xダイジェスト：AI圧縮レポート・ハサビスのAGI論・Claude製3Dアニメ・ローカルLLM実用化</h2>
-      <audio controls preload="metadata" src="episodes/2026-12-13.mp3"></audio>
-      <details open>
+      <audio controls preload="none" src="episodes/2026-12-13.mp3"></audio>
+      <details >
         <summary>ショーノート</summary>
         <div class="notes"><p>Xのホームタイムラインとブックマークから、AI・テクノロジーまわりの重要トピックを5件に絞ってお届けします。</p>
 <p>1. AI同士の議論を前提にした「圧縮レポート」<br/>生成AIに「AI同士が議論する前提でレポートを書いて」と指示すると、非常に高密度に圧縮された文章が出力されたという実験報告です。少子化をテーマに、出生率低下の要因や現金給付の効果、Acemoglu–RestrepoやJonesの議論まで凝縮されています。<br/>出典: <a href="https://x.com/fladdict/status/2132028548445769814">https://x.com/fladdict/status/2132028548445769814</a><br/>（引用元: <a href="https://x.com/fladdict/status/2131975054561071230">https://x.com/fladdict/status/2131975054561071230</a> ）</p>
