@@ -59,7 +59,7 @@
 
   <h2 style="margin:28px 4px 14px">エピソード一覧（4件）</h2>
     <article class="episode" id="2026-12-15">
-      <div class="meta">2026/12/15 ・ 00:07:07 ・ 4.9 MB</div>
+      <div class="meta">2026/12/15 ・ 00:07:54 ・ 7.3 MB</div>
       <h2>2026/12/15 Xダイジェスト：OpenAI Skydive、DeepSeek V4.1 Flash、MetaのLeanコード証明、Mochi 2、AIRoA</h2>
       <audio controls preload="metadata" src="episodes/2026-12-15.mp3"></audio>
       <details open>
@@ -71,7 +71,7 @@
 <p>3. Meta「Code Proof For Everybody」：Leanified Hoare Logicでコードの安全性を全入力について証明<br/>新しい点：Hoare論理（1969年）の三つ組をLeanに最小限の形で埋め込んだLHLを公開。ApacheのCVE-2021-41773の2度目の修正（2.4.51）について、どんなリクエストでもエイリアスのディレクトリを出られないことをAIエージェントで証明し、Leanで検査した。C言語はCompCertの意味論を土台にし、社内のC++約6.2万行（Leanで約25.2万行）にも適用して、深刻なものを含むバグを複数見つけた。agentic skill「code-proof」も公開。<br/>注意点：証明できるのは指定した1つの性質だけで、コードの正しさ全体ではない。シンボリックリンクなどファイルシステム側の挙動は対象外。C++の意味論はLLMに作らせてテストで確かめたもので、前提を人が見直す手間が残るとMeta自身が書いている。<br/>なぜ重要か：AIで脆弱性を見つける攻撃側に対して、全入力についての保証という防御側の手段が実用に近づいている。<br/>出典X：<a href="https://x.com/AIatMeta/status/2132592826097807736">https://x.com/AIatMeta/status/2132592826097807736</a><br/>一次ソース：<a href="https://research.meta.ai/blog/code-proof-for-everybody">https://research.meta.ai/blog/code-proof-for-everybody</a></p>
 <p>4. Genmo「Mochi 2」：次フレーム予測だけで学習した450億パラメータのロボット世界モデル<br/>新しい点：450億パラメータの疎MoE。70種類以上の人間・ロボットの映像を、次のフレームを予測する目的だけで学習。画像を描かず、内部の特徴量から逆動力学ヘッドで指令を取り出し、YAM双腕とUnitree G1でタスク専用データも微調整もなしに70以上の作業をこなしたとする。MolmoSpacesでのゼロショット成功率は59.6%。<br/>注意点：首位とするWorldJudgeは自社のベンチ。MolmoSpacesの数字も「自社評価で」という条件付き。柔らかい物や接触に敏感な物はまだ不安定だと本人たちも認めている。独立した追試はまだない。<br/>出典X：<a href="https://x.com/i/status/2132540176895533116">https://x.com/i/status/2132540176895533116</a><br/>一次ソース：<a href="https://genmo.ai/blog/mochi2">https://genmo.ai/blog/mochi2</a></p>
 <p>5. AIRoA：YUBIで集めた16,151時間の双腕操作データセットを公開（商用利用可）<br/>新しい点：約1,065万のサブタスク区間、約17.4億ステップ（30Hz）、手首カメラ2台、グリッパーの姿勢と開閉量、言語指示、LeRobot形式。ロボット本体を使わない収集方法（ハードはトヨタ、ソフトはAIRoAがオープンソースで公開）。基盤モデルA-0の事前学習に使ったデータで、4種類の双腕ロボットで動作を確認したとしている。<br/>注意点：力覚の情報は入っていない。人の手のデモとロボットの動きの差がどこまで影響するかは、外部の検証を待つ必要がある。<br/>なぜ重要か：国産で、商用利用もできる大規模なロボット学習データが公開された。<br/>出典X：<a href="https://x.com/i/status/2132309617019375967">https://x.com/i/status/2132309617019375967</a><br/>一次ソース：<a href="https://airoa.org/ja/updates/20261211/921/">https://airoa.org/ja/updates/20261211/921/</a><br/><a href="https://huggingface.co/collections/airoa-org/yubi-a0-16k">https://huggingface.co/collections/airoa-org/yubi-a0-16k</a><br/><a href="https://a-0.airoa.io/">https://a-0.airoa.io/</a></p>
-<p>音声エンジン：edge-tts（ja-JP-NanamiNeural / ja-JP-KeitaNeural）。Museの自動操作で入力欄が見つからず失敗したため。</p></div>
+<p>音声エンジン：Muse（Meta）。Aは女性、Bは男性の声。</p></div>
       </details>
       <a class="dl" href="episodes/2026-12-15.mp3" download>MP3をダウンロード</a>
     </article>
