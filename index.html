@@ -57,12 +57,42 @@
     <p style="margin-bottom:0"><a class="btn" href="feed.xml">feed.xml を開く</a></p>
   </section>
 
-  <h2 style="margin:28px 4px 14px">エピソード一覧（4件）</h2>
+  <h2 style="margin:28px 4px 14px">エピソード一覧（5件）</h2>
+    <article class="episode" id="2026-12-21">
+      <div class="meta">2026/12/21 ・ 00:08:23 ・ 7.7 MB</div>
+      <h2>2026/12/21 Xダイジェスト：ローカルTTS高速化、MITNC-1.0とAnthropic制限、geohot論考、脳波画像デコーディングBHA、数論的テンソル幾何</h2>
+      <audio controls preload="metadata" src="episodes/2026-12-21.mp3"></audio>
+      <details open>
+        <summary>ショーノート</summary>
+        <div class="notes"><p>2026年12月21日（月）のXダイジェスト＆ポッドキャストです。過去24時間のホームタイムラインおよびブックマークから、AI・テクノロジー・数学分野の重要トピックを5件厳選し、一次ソースで裏取り・深掘りしました。</p>
+<p>【1】日本語ローカル音声合成の劇的高速化：irodori-cpu v0.2.1 &amp; chibi-tts v0.2.0</p>
+<p>逆瀬川氏（@gyakuse）が12月20日に公開した2つの日本語TTSランタイム更新。CPU単体で動く「irodori-cpu v0.2.1」はAratako氏のFast Decoder（fast-24k）に対応し、AMD EPYC 9R45（4コア・v5-Small-MF）で1秒あたり23秒分から42秒分の音声生成へと約2.2倍速化（Muse環境では約2.4倍速）。一方、ブラウザ内実行の「chibi-tts」ランタイムv0.2.0（4.5Mパラメータ・int4量子化3.1MB）は読み・アクセント推定chibi-yomiと合わせて約1.8倍速となり、Apple M5・Chrome 1スレッド（relaxed SIMD）でリアルタイム比103.2〜105.4倍（約100秒の音声を1秒で生成）を達成。評価191文の音素誤り率はyamato 0.43%・mio 0.73%で教師モデル（0.67%・1.29%）を上回る。</p>
+<p>注意点：irodori-cpuのFast Decoderは24kHz出力（フル帯域は --original 指定）、1リクエスト上限60秒で長文は0.3秒間隔で分割結合する仕様。chibi-ttsの100倍速はApple M5＋relaxed SIMD条件であり、モバイル等では低下しうるほか、PER評価は同分布のホールドアウト文に限られる。クラウドAPIやGPUに依存しない低遅延ローカル音声合成の実用化は、パーソナルAIやWeb/VRアプリの体験を大きく変える。</p>
+<p>出典X：<br/><a href="https://x.com/gyakuse/status/2134521095617491028">https://x.com/gyakuse/status/2134521095617491028</a><br/><a href="https://x.com/gyakuse/status/2134595592475341279">https://x.com/gyakuse/status/2134595592475341279</a><br/>一次ソース：<br/><a href="https://github.com/nyosegawa/irodori-cpu">https://github.com/nyosegawa/irodori-cpu</a><br/><a href="https://github.com/nyosegawa/irodori-cpu/releases">https://github.com/nyosegawa/irodori-cpu/releases</a><br/><a href="https://github.com/simulacra-inc/chibi-tts">https://github.com/simulacra-inc/chibi-tts</a></p>
+<p>【2】AnthropicのLLM事前学習ブロック発表と「MIT + NO CLAUDE License（MITNC-1.0）」</p>
+<p>12月18日、Anthropic共同創業者・RSOのSam McCandlish氏が、次期OpusモデルからLLM事前学習（pretraining）研究をブロックし、Claude Fable 5.2以降は公開モデルのLLM研究開発能力がClaude Opus 5.5を大きく超えないよう学習調整していると発表（6月に非可視で応答を弱める措置を一時導入した経緯も認めた）。これへの反発として翌19日、Anthropicおよび関連会社・クローラ・学習パイプラインを除外対象として全面禁止する「MITNC-1.0（MIT + NO CLAUDE License）」が公開され、Hacker Newsで980点超の反響。Claude自身がMITNC-1.0リポジトリでの作業を拒否する挙動も報告された。</p>
+<p>注意点：特定組織を排除するためOSIのオープンソース定義第5項に反し、法的にはオープンソースではなくソース公開（Source-available）ライセンス扱い。またClaudeの拒否も「許可がある」と伝えると作業を進めてしまった検証報告があり、技術的強制力には限界がある。Anthropic側もLLM以外のML（金融・推薦等）は対象外で、ブロック時は旧モデルで継続可能と説明している。フロンティアAI企業の安全・地政学的制限と、開発者コミュニティの反発が先鋭化している。</p>
+<p>出典X：<br/><a href="https://x.com/sysxplore/status/2134354632814051466">https://x.com/sysxplore/status/2134354632814051466</a><br/><a href="https://x.com/DavidFSWD/status/2134446344555401542">https://x.com/DavidFSWD/status/2134446344555401542</a><br/><a href="https://x.com/_ryu15_/status/2134516820703092963">https://x.com/_ryu15_/status/2134516820703092963</a><br/><a href="https://x.com/nayuengin/status/2134597179675177445">https://x.com/nayuengin/status/2134597179675177445</a><br/>一次ソース：<br/><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">https://www.anthropic.com/news/expanding-safeguards-ai-research</a><br/><a href="https://github.com/the-shop/mitnc">https://github.com/the-shop/mitnc</a></p>
+<p>【3】George Hotz『It's already too late』：デジタル限界費用ゼロ化とIP経済の終焉論</p>
+<p>comma.ai・tinygrad創業者のGeorge Hotz氏（geohot）が12月20日に公開した論考。Anthropicの制限発表を「株価押し上げを狙った炎上マーケティング（以前騒がれたMythosも今やオープンソースに抜かれた）」と批判した上で、自身の確定申告書をChatGPTに読ませて会計士の重大ミスを5件発見した体験を紹介。「自分と同等のエンジニアを100分の1のコストで雇える世界」ではデジタル財のコストがゼロに収束し、米国が40年間報いてきた資産軽量・IP重視ビジネスは崩壊すると主張。自身の事業も物理製造のcomma.aiは耐性がある一方、ソフトウェア側のtinygradは価値がゼロになる前提で再考が必要と述べ、強いデフレ圧力を警告した。</p>
+<p>注意点：実証分析ではなく強い思想を伴うオピニオン。規制・法務/監査の最終責任・スイッチングコスト・ブランド・データ独占により、専門職やソフトウェア価格が即座にゼロになるわけではない。また物理製造の優位性もロボティクスや設計自動化の進展次第で変化しうる。それでも当事者が自社ソフトウェア事業の無価値化まで見据えて論じた点は、エンジニア・SaaSの生存戦略を考える上で重要。</p>
+<p>出典X：<br/><a href="https://x.com/geohotarchive/status/2134690235426455982">https://x.com/geohotarchive/status/2134690235426455982</a><br/><a href="https://x.com/EMostaque/status/2134716321900245459">https://x.com/EMostaque/status/2134716321900245459</a><br/>一次ソース：<br/><a href="https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html">https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html</a></p>
+<p>【4】ICLR 2027採択論文『BHA』：4つの視覚教師モデルの多様性を蒸留した脳信号画像デコーディング</p>
+<p>清華大学・南方科技大学などによるICLR 2027採択論文（arXiv:2611.36444）。EEG・MEG・fMRI・マカク猿皮質MUAの4種モダリティに対し、同一のBrainViTアーキテクチャで視覚画像を検索・再構成する。特徴を1つに平均融合せず、4つの凍結教師モデル（OpenCLIP ViT-H/14、DFN、MAE、DINOv2）の独立したリードアウトを保持し、学習ゲートで一致スコアを合成する設計が核心。同一画像の同じ領域でOpenCLIP/DFNとMAEが逆方向の寄与を示すことを可視化し、単純融合による情報相殺を回避。THINGS-EEG2の200枚ゼロショット検索でTop-1約87%を達成し、50ms窓アブレーションで提示後約100msと220msの2時間帯の重要性と教師ごとの依存差を示した。</p>
+<p>注意点：プロジェクトページ自身が明記する通り、デモ画像は手選び（EEGは被験者10人中の最良や3生成中の1枚）であり、再構成には凍結したSDXL-Turbo（3ステップ）の強力な生成事前分布を用いている。未知被験者への汎化（LOSO）ではStage 1出力を使うなど制約もあるが、神経科学的な解釈可能性とデコーディング精度を両立した前進。</p>
+<p>出典X：<br/><a href="https://x.com/Dyang_li/status/2134503758482858378">https://x.com/Dyang_li/status/2134503758482858378</a><br/>一次ソース：<br/><a href="https://ncclab-sustech.github.io/BHA-project-page/">https://ncclab-sustech.github.io/BHA-project-page/</a><br/><a href="https://arxiv.org/abs/2611.36444">https://arxiv.org/abs/2611.36444</a></p>
+<p>【5】OpenAIプレプリント発『数論的テンソル幾何（ATG）』と日本語入門書の公開</p>
+<p>2026年11〜12月、OpenAIが非公開の内部AIモデルで生成した数学プレプリント群の中で提唱した新枠組み「数論的テンソル幾何（Arithmetic Tensor Geometry）」。テンソル因子を平面上の点に配置し、2種の近似誤差を許容する条件のもと、共有インデックスのコストを「凸包の周長の半分 × 値数の2進対数」で下から抑える漸近的下界を与え（単位正三角形3頂点共有の1ビットはコスト3/2）、行列乗算指数ω=9/4、Valiant予想、Schanuel予想、Vojta予想（abc予想含む）、拡張リーマン予想、BSD予想などの証明を主張。解説が乏しいとされていた中、紫雲/Shiun氏（@gym_tics）が大学初年度の線形代数から読める日本語入門書「数論的テンソル幾何入門」をGitHubで公開した。</p>
+<p>注意点：OpenAI自身も「洗練された学術論文ではなく生の研究データ」と位置づけており、査読による検証は未了。MITのAndrew Sutherland氏らがabc予想・Schanuel予想・ERH依存部分のLean形式証明を再検証したものの、「形式化された命題がプレプリントの主張と一致するかまでは保証しない」と明言している。現代数論と異質な理論であり、真価の検証は2027年以降。math-notesも個人学習用で随時修正予定。それでも複雑性理論と数論を一つの幾何学的枠組みで結ぶ発想はLeslie Valiant氏やLance Fortnow氏らからも高く評価されており、AIによる新理論創出の象徴的事例。</p>
+<p>出典X：<br/><a href="https://x.com/gym_tics/status/2133048669293379826">https://x.com/gym_tics/status/2133048669293379826</a><br/>一次ソース：<br/><a href="https://github.com/Zeta-walker/math-notes">https://github.com/Zeta-walker/math-notes</a><br/><a href="https://en.wikipedia.org/wiki/Arithmetic_tensor_geometry">https://en.wikipedia.org/wiki/Arithmetic_tensor_geometry</a></p></div>
+      </details>
+      <a class="dl" href="episodes/2026-12-21.mp3" download>MP3をダウンロード</a>
+    </article>
     <article class="episode" id="2026-12-15">
       <div class="meta">2026/12/15 ・ 00:07:54 ・ 7.3 MB</div>
       <h2>2026/12/15 Xダイジェスト：OpenAI Skydive、DeepSeek V4.1 Flash、MetaのLeanコード証明、Mochi 2、AIRoA</h2>
-      <audio controls preload="metadata" src="episodes/2026-12-15.mp3"></audio>
-      <details open>
+      <audio controls preload="none" src="episodes/2026-12-15.mp3"></audio>
+      <details >
         <summary>ショーノート</summary>
         <div class="notes"><p>2026/12/15 Xダイジェスト：OpenAI Skydive、DeepSeek-V4.1-Flash-1214、MetaのLeanコード証明、Genmo Mochi 2、AIRoA 1.6万時間ロボットデータ</p>
 <p>過去24時間のホームタイムラインとブックマーク（約2,000件）から、一次ソースで裏取りできた5件をまとめました。</p>
