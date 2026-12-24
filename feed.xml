@@ -9,7 +9,7 @@
     <atom:link href="https://motoso.github.io/x-digest-podcast/feed.xml" rel="self" type="application/rss+xml"/>
     <description>毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 24 Dec 2026 07:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 07:00:00 +0900</lastBuildDate>
     <generator>build_feed.py</generator>
     <itunes:author>motoso</itunes:author>
     <itunes:summary>毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。</itunes:summary>
@@ -22,6 +22,70 @@
       <title>毎朝Xダイジェスト（AI・テクノロジー・数学）</title>
       <link>https://motoso.github.io/x-digest-podcast/</link>
     </image>
+    <item>
+      <title>2026/12/25 Xダイジェスト：Anthropic Claude Conjectures特許論争／NVIDIA Async RL論文／初代マリオ90秒切りACE／AMD旧CPU向けGCC最適化／詰将棋アプリ「浪速詰」</title>
+      <link>https://motoso.github.io/x-digest-podcast/#2026-12-25</link>
+      <guid isPermaLink="false">x-digest-podcast-2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 07:00:00 +0900</pubDate>
+      <description><![CDATA[<p>2026年12月25日（金）Xダイジェスト＆ポッドキャスト（過去24時間のホームタイムライン・ブックマークから厳選・一次ソース裏取り済み）</p>
+<p>■ 1. Anthropic「Claude Conjectures」特許出願と助成契約の知財非対称性</p>
+<p>【何が新しいのか（事実・数値）】<br/>Anthropicが2026年12月17日に発表した生物学の仮説カタログ「Claude Conjectures」（全270件、総額最大1億ドルの研究助成、1件あたり現金12万ドル＋Claudeクレジット10万ドル）について、公開カタログの精査により8件に「関連する特許を出願済み」の注記があることが確認された（実験済み2件、進行中1件、外部公募中5件＝いずれも遺伝暗号分野）。</p>
+<p>【誇張されている点・限界・注意点】<br/>X上では「助成を受けた大学の成果をAnthropicが奪う」という批判が広がったが、実際の助成契約書（Section 6.2）では、新たな実験結果や発明の権利は大学側に帰属し、Anthropicには所有権もライセンスも発生しない。本当の問題は非対称性にある：Section 6.1でAnthropicの既存特許に対するライセンスは一切付与されず、Section 3.5で並行研究への異議権放棄、さらに6か月以内のデータ公開義務（Exhibit A Section 6）がある。大学が公募中の5件を実証しても、基盤特許の実施許諾（FTO）がないまま特許の商業的価値を裏付ける構図になり得る。なお、8件の具体的な請求項や出願日は非公開。</p>
+<p>【なぜ重要か】<br/>AIが公開科学データから仮説を量産して先に特許を押さえ、実験検証を外部大学に委ねる新しい研究分業モデルにおいて、大学TLO（技術移転機関）や研究者が確認すべき契約上の論点を浮き彫りにした。</p>
+<p>出典X投稿: <a href="https://x.com/shailinthomas/status/2135826734830276978">https://x.com/shailinthomas/status/2135826734830276978</a><br/>一次ソース（Anthropic公式）: <a href="https://www.anthropic.com/conjectures">https://www.anthropic.com/conjectures</a><br/>一次ソース（公開カタログ・契約条項検証）: <a href="https://i10x.ai/news/anthropic-claude-conjectures-eight-patent-filings-grant-terms-audit">https://i10x.ai/news/anthropic-claude-conjectures-eight-patent-filings-grant-terms-audit</a></p>
+<p>■ 2. NVIDIA研究チームによる非同期強化学習（Async RL）のスループット最適化と陳腐化（Staleness）解析</p>
+<p>【何が新しいのか（事実・数値）】<br/>藤井一喜氏・磯颯氏らNVIDIA研究チームが12月23日に公開した論文「Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness」（arXiv:2612.39594）。推論生成（rollout）と学習（train）を別GPUノードに分ける非同期強化学習において、従来注目されていた重みの鮮度上限（W_max）よりも「train:rolloutノード比率の均衡」が先決であることを待ち行列理論で定式化し、全59回の実験（Qwen3-4B / Qwen3-30B-A3B、およびマルチターンエージェントRL）で実測と決定係数 R^2 = 0.999 で一致させた。同じGPU予算で更新スループットを1.80〜2.15倍、数学推論ベンチマークAIMEの目標正答率到達時間を最大2.24倍高速化。全8例の学習崩壊はすべて学習側律速（train-bound）かつ陳腐化度15超で発生し、陳腐化15.9のQwen3-4Bではサンプル単位損失がAIME 59.8%に達したのに対しトークン単位損失は0.0%に崩壊。学習・生成間の対数確率のズレの正規化指標により、報酬低下前に全8例の崩壊を事前予兆検知できた。</p>
+<p>【誇張されている点・限界・注意点】<br/>検証は主にQwen3系の4B / 30B-A3BモデルとGRPO系推論RLが中心であり、さらに大規模なモデルや、学習途中で応答長が急変する動的ワークロードでのノード再配分コストは今後の課題。</p>
+<p>【なぜ重要か】<br/>LLMの事後学習（特に推論モデル・エージェントRL）を大規模GPUクラスタで回す実務者に対し、「まず短い計測でノード比を均衡させ（迷ったらrollout律速寄り）、その後にW_maxを上限として設定する」という再現可能な設計手順を与えた。</p>
+<p>出典X投稿: <a href="https://x.com/okoge_kaz/status/2136126413225046307">https://x.com/okoge_kaz/status/2136126413225046307</a><br/>出典Xスレッド（英語）: <a href="https://x.com/okoge_kaz/status/2136122058555928754">https://x.com/okoge_kaz/status/2136122058555928754</a><br/>一次ソース（arXiv論文）: <a href="https://arxiv.org/abs/2612.39594">https://arxiv.org/abs/2612.39594</a></p>
+<p>■ 3. AI支援×形式モデル探索で初代スーパーマリオを90秒未満クリア（任意コード実行・ACE）</p>
+<p>【何が新しいのか（事実・数値）】<br/>初代スーパーマリオブラザーズ（1985年）の人間リアルタイム世界記録4分54秒299、従来の通常ルートTAS限界4分54秒03に対し、Mikola Lysenko氏がバッファオーバーフローによる任意コード実行（ACE）ルートを発見。12月24日に1分27秒652（さらに同日中に1分未満のエンディング到達）を記録し、同手法でマリオ内にマインスイーパーやPongを動かす派生も生まれた。中核はファミコン（NES）のCPU・PPU・カートリッジをサイクル単位で決定論的に再現する形式モデル「ratnes」と証明検証器「liftcheck」で、LLMエージェントがその外側からRAMアドレス解析や補助スクリプト作成・探索誘導を行った。</p>
+<p>【誇張されている点・限界・注意点】<br/>Xのバイラル投稿では「AIが画面を見てマリオを90秒でクリアした」ように読めるが、AIはリアルタイムプレイをしていない。人間が実機で再現できる記録ではなく、長年の人間TASコミュニティによるバグ解析の蓄積が土台にある。他のエミュレータでの再生確認は済んでいるが、ファミコン実機での動作確認と完全な形式証明は現時点で未完了。</p>
+<p>【なぜ重要か】<br/>ゲーム機全体を「検索可能な数学的対象」に形式化し、決定論的探索エンジンをLLMエージェントで指揮するアーキテクチャは、ハードウェアの形式検証やセキュリティ脆弱性探索（ファジング）へそのまま応用できる実証例となっている。</p>
+<p>出典X投稿（バイラル投稿）: <a href="https://x.com/MarioNawfal/status/2136026594728722520">https://x.com/MarioNawfal/status/2136026594728722520</a><br/>出典X投稿（原発表者）: <a href="https://x.com/MikolaLysenko/status/2135938856042000781">https://x.com/MikolaLysenko/status/2135938856042000781</a><br/>出典X投稿（1分未満の続報）: <a href="https://x.com/MikolaLysenko/status/2136069235290055025">https://x.com/MikolaLysenko/status/2136069235290055025</a><br/>一次ソース（技術解説記事）: <a href="https://www.eyerys.com/articles/timeline/how-ai-helped-finish-super-mario-bros-under-90-seconds-and-cut-three-minutes-best-time">https://www.eyerys.com/articles/timeline/how-ai-helped-finish-super-mario-bros-under-90-seconds-and-cut-three-minutes-best-time</a></p>
+<p>■ 4. AI支援で10年以上前のAMD Piledriver / Excavator向けGCC最適化を4件発見、最大6.5倍高速化パッチ提出</p>
+<p>【何が新しいのか（事実・数値）】<br/>OSS開発者のLaurent Wandrebeck氏がAIアシスタントを活用し、2012〜2015年世代のAMD Bulldozer系（Piledriver＝bdver2、Excavator＝bdver4）向けGCCチューニングの見落とし・逆効果最適化を4件特定し、GCCメーリングリストへパッチを提出。(1) bdver4のgatherベクトル化無効化で1.47〜2.00倍、(2) 浮動小数点ベクトル再結合幅を2に引き上げTSVCリダクション最大2.2倍、(3) bdver2で256ビット整列ストアを分割しストアループ3.1〜5.4倍、(4) bdver2のマスク付きストアループをコストモデルで拒否することでTSVC vif最大6.5倍・幾何平均10%改善。</p>
+<p>【誇張されている点・限界・注意点】<br/>「最大6.5倍」はコンパイラの自動ベクトル化性能を測るループ集ベンチマーク（TSVC等）の特定項目での数値であり、一般アプリ全体が数倍速くなるわけではない。また4件のパッチはまだGCCメーリングリストで審査待ち（pending）であり、本体マージ前。</p>
+<p>【なぜ重要か】<br/>人間のメンテナが手をかけにくいレガシーハードウェア向けコンパイラコードから、AIがマイクロアーキテクチャ固有の性能バグを掘り起こしてパッチ化できることを示した実例。</p>
+<p>出典X投稿: <a href="https://x.com/yasei_no_otoko/status/2136179790701097113">https://x.com/yasei_no_otoko/status/2136179790701097113</a><br/>出典X投稿（引用元）: <a href="https://x.com/tomshardware/status/2136097564164587870">https://x.com/tomshardware/status/2136097564164587870</a><br/>一次ソース（Tom's Hardware報道）: <a href="https://www.tomshardware.com/pc-components/cpus/amds-decade-old-piledriver-and-excavator-cpus-get-up-to-6-5x-performance-boosts-after-ai-uncovers-code-compiler-optimizations-pending-ai-assisted-gcc-patches-fix-four-missed-optimizations">https://www.tomshardware.com/pc-components/cpus/amds-decade-old-piledriver-and-excavator-cpus-get-up-to-6-5x-performance-boosts-after-ai-uncovers-code-compiler-optimizations-pending-ai-assisted-gcc-patches-fix-four-missed-optimizations</a><br/>一次ソース（GCC Patchwork）: <a href="https://patchwork.ozlabs.org/project/gcc/patch/20261202134131.132972-3-l.wandrebeck@quelquesmots.fr/">https://patchwork.ozlabs.org/project/gcc/patch/20261202134131.132972-3-l.wandrebeck@quelquesmots.fr/</a></p>
+<p>■ 5. 詰将棋解析アプリ「浪速詰」公開——1525手詰「ミクロコスモス」を2.3秒で発見・8.7秒で最短手数確定</p>
+<p>【何が新しいのか（事実・数値）】<br/>12月24日にGitHubで公開された無料詰将棋解析GUIアプリ「浪速詰（naniwazume）」（Windows 64bit / macOS Universal、KIF・CSA・SFEN対応）。Ryzen 7 9700X（8コア16スレッド・探索メモリ4GB・3回中央値）で、超長手数の名作「ミクロコスモス」（1525手詰）を2.3秒で詰み発見・8.7秒で最短手数確定、「新桃花源」（1205手詰）を9.5秒／16.9秒、「寿」（611手詰）を0.2秒／2.0秒で解図。早詰・余詰（手順前後や迂回を区別）・駒余り・変長・非限定を自動検出し、棋譜に分岐追加して完全作判定を行う。ベースはdf-pn（深さ優先証明数探索）で、合駒まわりの最適化とマルチスレッド化が効いている（作者談）。</p>
+<p>【誇張されている点・限界・注意点】<br/>告知の「2秒」は詰みの発見時間（2.3秒）であり、最短手数の証明確定には8.7秒かかる。ベータ版（v0.1.0）であり、作者自身もシングルスレッドでは既存の高速ソルバー（Toki等）と大差ない可能性があり、マルチスレッド化の恩恵が大きいと述べている。</p>
+<p>【なぜ重要か】<br/>組合せゲーム探索の古典手法df-pnの実装最適化と現代マルチコアCPUの組み合わせにより、かつて数時間級だった1500手超の超長手数証明・完全性検証が家庭用PCで数秒レベルに到達した実務的マイルストーン。</p>
+<p>出典X投稿: <a href="https://x.com/imawo_harubeto/status/2135942795001208898">https://x.com/imawo_harubeto/status/2135942795001208898</a><br/>一次ソース（GitHubリポジトリ・ベンチマーク詳細）: <a href="https://github.com/naniwazu/naniwazume">https://github.com/naniwazu/naniwazume</a></p>]]></description>
+      <content:encoded><![CDATA[<p>2026年12月25日（金）Xダイジェスト＆ポッドキャスト（過去24時間のホームタイムライン・ブックマークから厳選・一次ソース裏取り済み）</p>
+<p>■ 1. Anthropic「Claude Conjectures」特許出願と助成契約の知財非対称性</p>
+<p>【何が新しいのか（事実・数値）】<br/>Anthropicが2026年12月17日に発表した生物学の仮説カタログ「Claude Conjectures」（全270件、総額最大1億ドルの研究助成、1件あたり現金12万ドル＋Claudeクレジット10万ドル）について、公開カタログの精査により8件に「関連する特許を出願済み」の注記があることが確認された（実験済み2件、進行中1件、外部公募中5件＝いずれも遺伝暗号分野）。</p>
+<p>【誇張されている点・限界・注意点】<br/>X上では「助成を受けた大学の成果をAnthropicが奪う」という批判が広がったが、実際の助成契約書（Section 6.2）では、新たな実験結果や発明の権利は大学側に帰属し、Anthropicには所有権もライセンスも発生しない。本当の問題は非対称性にある：Section 6.1でAnthropicの既存特許に対するライセンスは一切付与されず、Section 3.5で並行研究への異議権放棄、さらに6か月以内のデータ公開義務（Exhibit A Section 6）がある。大学が公募中の5件を実証しても、基盤特許の実施許諾（FTO）がないまま特許の商業的価値を裏付ける構図になり得る。なお、8件の具体的な請求項や出願日は非公開。</p>
+<p>【なぜ重要か】<br/>AIが公開科学データから仮説を量産して先に特許を押さえ、実験検証を外部大学に委ねる新しい研究分業モデルにおいて、大学TLO（技術移転機関）や研究者が確認すべき契約上の論点を浮き彫りにした。</p>
+<p>出典X投稿: <a href="https://x.com/shailinthomas/status/2135826734830276978">https://x.com/shailinthomas/status/2135826734830276978</a><br/>一次ソース（Anthropic公式）: <a href="https://www.anthropic.com/conjectures">https://www.anthropic.com/conjectures</a><br/>一次ソース（公開カタログ・契約条項検証）: <a href="https://i10x.ai/news/anthropic-claude-conjectures-eight-patent-filings-grant-terms-audit">https://i10x.ai/news/anthropic-claude-conjectures-eight-patent-filings-grant-terms-audit</a></p>
+<p>■ 2. NVIDIA研究チームによる非同期強化学習（Async RL）のスループット最適化と陳腐化（Staleness）解析</p>
+<p>【何が新しいのか（事実・数値）】<br/>藤井一喜氏・磯颯氏らNVIDIA研究チームが12月23日に公開した論文「Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness」（arXiv:2612.39594）。推論生成（rollout）と学習（train）を別GPUノードに分ける非同期強化学習において、従来注目されていた重みの鮮度上限（W_max）よりも「train:rolloutノード比率の均衡」が先決であることを待ち行列理論で定式化し、全59回の実験（Qwen3-4B / Qwen3-30B-A3B、およびマルチターンエージェントRL）で実測と決定係数 R^2 = 0.999 で一致させた。同じGPU予算で更新スループットを1.80〜2.15倍、数学推論ベンチマークAIMEの目標正答率到達時間を最大2.24倍高速化。全8例の学習崩壊はすべて学習側律速（train-bound）かつ陳腐化度15超で発生し、陳腐化15.9のQwen3-4Bではサンプル単位損失がAIME 59.8%に達したのに対しトークン単位損失は0.0%に崩壊。学習・生成間の対数確率のズレの正規化指標により、報酬低下前に全8例の崩壊を事前予兆検知できた。</p>
+<p>【誇張されている点・限界・注意点】<br/>検証は主にQwen3系の4B / 30B-A3BモデルとGRPO系推論RLが中心であり、さらに大規模なモデルや、学習途中で応答長が急変する動的ワークロードでのノード再配分コストは今後の課題。</p>
+<p>【なぜ重要か】<br/>LLMの事後学習（特に推論モデル・エージェントRL）を大規模GPUクラスタで回す実務者に対し、「まず短い計測でノード比を均衡させ（迷ったらrollout律速寄り）、その後にW_maxを上限として設定する」という再現可能な設計手順を与えた。</p>
+<p>出典X投稿: <a href="https://x.com/okoge_kaz/status/2136126413225046307">https://x.com/okoge_kaz/status/2136126413225046307</a><br/>出典Xスレッド（英語）: <a href="https://x.com/okoge_kaz/status/2136122058555928754">https://x.com/okoge_kaz/status/2136122058555928754</a><br/>一次ソース（arXiv論文）: <a href="https://arxiv.org/abs/2612.39594">https://arxiv.org/abs/2612.39594</a></p>
+<p>■ 3. AI支援×形式モデル探索で初代スーパーマリオを90秒未満クリア（任意コード実行・ACE）</p>
+<p>【何が新しいのか（事実・数値）】<br/>初代スーパーマリオブラザーズ（1985年）の人間リアルタイム世界記録4分54秒299、従来の通常ルートTAS限界4分54秒03に対し、Mikola Lysenko氏がバッファオーバーフローによる任意コード実行（ACE）ルートを発見。12月24日に1分27秒652（さらに同日中に1分未満のエンディング到達）を記録し、同手法でマリオ内にマインスイーパーやPongを動かす派生も生まれた。中核はファミコン（NES）のCPU・PPU・カートリッジをサイクル単位で決定論的に再現する形式モデル「ratnes」と証明検証器「liftcheck」で、LLMエージェントがその外側からRAMアドレス解析や補助スクリプト作成・探索誘導を行った。</p>
+<p>【誇張されている点・限界・注意点】<br/>Xのバイラル投稿では「AIが画面を見てマリオを90秒でクリアした」ように読めるが、AIはリアルタイムプレイをしていない。人間が実機で再現できる記録ではなく、長年の人間TASコミュニティによるバグ解析の蓄積が土台にある。他のエミュレータでの再生確認は済んでいるが、ファミコン実機での動作確認と完全な形式証明は現時点で未完了。</p>
+<p>【なぜ重要か】<br/>ゲーム機全体を「検索可能な数学的対象」に形式化し、決定論的探索エンジンをLLMエージェントで指揮するアーキテクチャは、ハードウェアの形式検証やセキュリティ脆弱性探索（ファジング）へそのまま応用できる実証例となっている。</p>
+<p>出典X投稿（バイラル投稿）: <a href="https://x.com/MarioNawfal/status/2136026594728722520">https://x.com/MarioNawfal/status/2136026594728722520</a><br/>出典X投稿（原発表者）: <a href="https://x.com/MikolaLysenko/status/2135938856042000781">https://x.com/MikolaLysenko/status/2135938856042000781</a><br/>出典X投稿（1分未満の続報）: <a href="https://x.com/MikolaLysenko/status/2136069235290055025">https://x.com/MikolaLysenko/status/2136069235290055025</a><br/>一次ソース（技術解説記事）: <a href="https://www.eyerys.com/articles/timeline/how-ai-helped-finish-super-mario-bros-under-90-seconds-and-cut-three-minutes-best-time">https://www.eyerys.com/articles/timeline/how-ai-helped-finish-super-mario-bros-under-90-seconds-and-cut-three-minutes-best-time</a></p>
+<p>■ 4. AI支援で10年以上前のAMD Piledriver / Excavator向けGCC最適化を4件発見、最大6.5倍高速化パッチ提出</p>
+<p>【何が新しいのか（事実・数値）】<br/>OSS開発者のLaurent Wandrebeck氏がAIアシスタントを活用し、2012〜2015年世代のAMD Bulldozer系（Piledriver＝bdver2、Excavator＝bdver4）向けGCCチューニングの見落とし・逆効果最適化を4件特定し、GCCメーリングリストへパッチを提出。(1) bdver4のgatherベクトル化無効化で1.47〜2.00倍、(2) 浮動小数点ベクトル再結合幅を2に引き上げTSVCリダクション最大2.2倍、(3) bdver2で256ビット整列ストアを分割しストアループ3.1〜5.4倍、(4) bdver2のマスク付きストアループをコストモデルで拒否することでTSVC vif最大6.5倍・幾何平均10%改善。</p>
+<p>【誇張されている点・限界・注意点】<br/>「最大6.5倍」はコンパイラの自動ベクトル化性能を測るループ集ベンチマーク（TSVC等）の特定項目での数値であり、一般アプリ全体が数倍速くなるわけではない。また4件のパッチはまだGCCメーリングリストで審査待ち（pending）であり、本体マージ前。</p>
+<p>【なぜ重要か】<br/>人間のメンテナが手をかけにくいレガシーハードウェア向けコンパイラコードから、AIがマイクロアーキテクチャ固有の性能バグを掘り起こしてパッチ化できることを示した実例。</p>
+<p>出典X投稿: <a href="https://x.com/yasei_no_otoko/status/2136179790701097113">https://x.com/yasei_no_otoko/status/2136179790701097113</a><br/>出典X投稿（引用元）: <a href="https://x.com/tomshardware/status/2136097564164587870">https://x.com/tomshardware/status/2136097564164587870</a><br/>一次ソース（Tom's Hardware報道）: <a href="https://www.tomshardware.com/pc-components/cpus/amds-decade-old-piledriver-and-excavator-cpus-get-up-to-6-5x-performance-boosts-after-ai-uncovers-code-compiler-optimizations-pending-ai-assisted-gcc-patches-fix-four-missed-optimizations">https://www.tomshardware.com/pc-components/cpus/amds-decade-old-piledriver-and-excavator-cpus-get-up-to-6-5x-performance-boosts-after-ai-uncovers-code-compiler-optimizations-pending-ai-assisted-gcc-patches-fix-four-missed-optimizations</a><br/>一次ソース（GCC Patchwork）: <a href="https://patchwork.ozlabs.org/project/gcc/patch/20261202134131.132972-3-l.wandrebeck@quelquesmots.fr/">https://patchwork.ozlabs.org/project/gcc/patch/20261202134131.132972-3-l.wandrebeck@quelquesmots.fr/</a></p>
+<p>■ 5. 詰将棋解析アプリ「浪速詰」公開——1525手詰「ミクロコスモス」を2.3秒で発見・8.7秒で最短手数確定</p>
+<p>【何が新しいのか（事実・数値）】<br/>12月24日にGitHubで公開された無料詰将棋解析GUIアプリ「浪速詰（naniwazume）」（Windows 64bit / macOS Universal、KIF・CSA・SFEN対応）。Ryzen 7 9700X（8コア16スレッド・探索メモリ4GB・3回中央値）で、超長手数の名作「ミクロコスモス」（1525手詰）を2.3秒で詰み発見・8.7秒で最短手数確定、「新桃花源」（1205手詰）を9.5秒／16.9秒、「寿」（611手詰）を0.2秒／2.0秒で解図。早詰・余詰（手順前後や迂回を区別）・駒余り・変長・非限定を自動検出し、棋譜に分岐追加して完全作判定を行う。ベースはdf-pn（深さ優先証明数探索）で、合駒まわりの最適化とマルチスレッド化が効いている（作者談）。</p>
+<p>【誇張されている点・限界・注意点】<br/>告知の「2秒」は詰みの発見時間（2.3秒）であり、最短手数の証明確定には8.7秒かかる。ベータ版（v0.1.0）であり、作者自身もシングルスレッドでは既存の高速ソルバー（Toki等）と大差ない可能性があり、マルチスレッド化の恩恵が大きいと述べている。</p>
+<p>【なぜ重要か】<br/>組合せゲーム探索の古典手法df-pnの実装最適化と現代マルチコアCPUの組み合わせにより、かつて数時間級だった1500手超の超長手数証明・完全性検証が家庭用PCで数秒レベルに到達した実務的マイルストーン。</p>
+<p>出典X投稿: <a href="https://x.com/imawo_harubeto/status/2135942795001208898">https://x.com/imawo_harubeto/status/2135942795001208898</a><br/>一次ソース（GitHubリポジトリ・ベンチマーク詳細）: <a href="https://github.com/naniwazu/naniwazume">https://github.com/naniwazu/naniwazume</a></p>]]></content:encoded>
+      <enclosure url="https://motoso.github.io/x-digest-podcast/episodes/2026-12-25.mp3" length="6570188" type="audio/mpeg"/>
+      <itunes:title>2026/12/25 Xダイジェスト：Anthropic Claude Conjectures特許論争／NVIDIA Async RL論文／初代マリオ90秒切りACE／AMD旧CPU向けGCC最適化／詰将棋アプリ「浪速詰」</itunes:title>
+      <itunes:duration>00:09:07</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://motoso.github.io/x-digest-podcast/cover.png"/>
+    </item>
     <item>
       <title>2026/12/24 Xダイジェスト：有理数上のヒルベルト第10問題をLean 4で無仮定証明／Sam Altmanが連邦AI規制庁と知能上限を提案／GLM-5.4 Loop Transformer公開／OpenAI Animating Worlds／Roll-JEPA</title>
       <link>https://motoso.github.io/x-digest-podcast/#2026-12-24</link>
