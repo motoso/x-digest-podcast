@@ -9,7 +9,7 @@
     <atom:link href="https://motoso.github.io/x-digest-podcast/feed.xml" rel="self" type="application/rss+xml"/>
     <description>毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 25 Dec 2026 07:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 07:30:00 +0900</lastBuildDate>
     <generator>build_feed.py</generator>
     <itunes:author>motoso</itunes:author>
     <itunes:summary>毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。</itunes:summary>
@@ -22,6 +22,82 @@
       <title>毎朝Xダイジェスト（AI・テクノロジー・数学）</title>
       <link>https://motoso.github.io/x-digest-podcast/</link>
     </image>
+    <item>
+      <title>2026年12月26日 Xダイジェスト：米AI規制の攻防・Swallow 20B RL v0.2・対中半導体規制・数論的テンソル幾何ほか</title>
+      <link>https://motoso.github.io/x-digest-podcast/#2026-12-26</link>
+      <guid isPermaLink="false">x-digest-podcast-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 07:30:00 +0900</pubDate>
+      <description><![CDATA[<p>目次<br/>00:00 1. 米AI規制の攻防：アルトマン氏の「連邦規制機関・知能上限」提案とハサビス案の頓挫<br/>02:10 2. ローカルLLM「GPT-OSS Swallow 20B RL v0.2」公開：128K文脈長化とエージェント強化学習<br/>04:59 3. 対中AI半導体輸出規制法案（Export Controls Modernization Act）にトランプ大統領が署名へ<br/>06:51 4. AIが生み出した「数論的テンソル幾何」の独立検証論文と数学界の議論<br/>08:59 5. 学術論文にAI捏造参考文献12万8,193件混入（コーネル大学『Nature』掲載調査）<br/>10:48 6. AIとの5分対話で誤った政治的信念を29%が修正、ただし「人間の専門家」ラベルが上回る（PNAS Nexus）</p>
+<p>2026年12月26日（土）Xダイジェスト＆ポッドキャスト（過去24時間のホームタイムライン・ブックマークから厳選・一次ソース裏取り済み）</p>
+<p>■ 1. 米AI規制の攻防：アルトマン氏の「連邦規制機関・知能上限」提案とハサビス案の頓挫</p>
+<p>【何が新しいのか（事実・数値）】<br/>OpenAIのサム・アルトマンCEOはX上で「モデルはすでに一部の重要領域で人間より賢くなっており、OpenAI自身も安全性検証のため能力向上ペースを意図的に落としている」と明言し、超知能を見据えた連邦AI規制機関の設立を5原則で提案した。対象を一握りの最先端企業に絞り、能力上限・セーフティケース（安全性の論証）提出・立ち入り検査を義務付け、将来的に「人間と比べてAIがどれだけ賢くなってよいか（limits on how smart AI can be relative to people）」の上限設定まで視野に入れている。一方、Google DeepMindのデミス・ハサビス氏が2026年半ばに提案し大統領令草案まで進んでいた業界出資・FINRA型のAI規制機関構想は、イーロン・マスク氏・ジェンスン・フアン氏・マーク・ザッカーバーグ氏の3氏によるトランプ大統領への働きかけで頓挫していたと報じられた。</p>
+<p>【誇張されている点・限界・注意点】<br/>「一握りの最先端企業のみ規制」という枠組みは、安全確保の側面と同時に、OpenAIやAnthropicなど既存大手にルール作りの権限が集中し、新規参入やオープンウェイト／ローカルLLMの障壁になりかねないとの懸念が強い（ハサビス案への反発も同じ構図）。法的規制機関が見送られた結果、現在は業界自主枠組み（Frontier Model Forum）が前面に出ている。</p>
+<p>【なぜ重要か】<br/>最先端AIの能力上限やデータセンター検査を連邦政府が握るか、業界自主規制にとどめるかという産業構造・未来予測の前提を左右する分岐点となっている。</p>
+<p>出典X投稿: <a href="https://x.com/sama/status/2135841878721589325">https://x.com/sama/status/2135841878721589325</a><br/>出典X投稿: <a href="https://x.com/bioshok3/status/2136536481531674931">https://x.com/bioshok3/status/2136536481531674931</a><br/>一次ソース（WSJ報道解説）: <a href="https://cryptobriefing.com/trump-rejects-hassabis-ai-regulator/">https://cryptobriefing.com/trump-rejects-hassabis-ai-regulator/</a></p>
+<p>■ 2. ローカルLLM「GPT-OSS Swallow 20B RL v0.2」公開：128K文脈長化とエージェント強化学習</p>
+<p>【何が新しいのか（事実・数値）】<br/>東京科学大学（岡崎研・横田研）と産総研のチームが2026年12月24日、OpenAIのオープンモデル「gpt-oss-20b」（総パラメータ約20.9B・32エキスパート中4活性化のMoE構造）をベースにした日本語特化モデル「GPT-OSS Swallow 20B RL v0.2」をApache 2.0ライセンスで公開した。最大文脈長をv0.1の64Kから128K（131,072トークン）へ倍増させ、検証可能報酬による強化学習（RLVR）でエージェント・ツール使用能力を強化。Swallow LLM Agent Leaderboard v2の全7タスク（日本語2・英語5）でベースモデルを上回り（日本語平均0.712→0.771、英語平均0.479→0.555）、実コード修正のSWE-Bench Proは0.099→0.311へ3倍超に伸びた。日本語タスクでは一回り大きいNVIDIA-Nemotron-3.5-Lightning-30B-A3B（0.738）も上回っている。</p>
+<p>【誇張されている点・限界・注意点】<br/>英語の関数呼び出し精度（BFCL v3）ではNemotronの0.708に対し0.563と14.5ポイント差がある。また現時点で公開されているのはBF16（41.83GB）のみで、v0.1で後日提供されたMXFP4量子化版は未公開のため、そのままローカル実行するには48GB〜80GB VRAM級GPUまたは24GB×2構成が必要（量子化版待ち）。</p>
+<p>【なぜ重要か】<br/>継続事前学習（CPT）・教師あり微調整（SFT）・強化学習（RL）の3段階すべてがApache 2.0で公開されており、商用モデルで拒否・制限されがちな用途を含め、手元でカスタマイズ可能な日本語エージェント／長文処理ローカルLLMの有力基盤となる。</p>
+<p>出典X投稿: <a href="https://x.com/akibablog/status/2136578449200562509">https://x.com/akibablog/status/2136578449200562509</a><br/>一次ソース（Swallow LLM公式）: <a href="https://swallow-llm.github.io/gptoss-swallow.ja.html">https://swallow-llm.github.io/gptoss-swallow.ja.html</a><br/>一次ソース（詳細ベンチマーク検証）: <a href="https://i10x.ai/news/gpt-oss-swallow-20b-rl-v02-128k-agent-benchmarks">https://i10x.ai/news/gpt-oss-swallow-20b-rl-v02-128k-agent-benchmarks</a></p>
+<p>■ 3. 対中AI半導体輸出規制法案（Export Controls Modernization Act）にトランプ大統領が署名へ</p>
+<p>【何が新しいのか（事実・数値）】<br/>米下院が331対0の全会一致で可決した「輸出管理近代化法（Export Controls Modernization Act）」について、トランプ大統領がNBCニュースの取材で署名する意向を表明した。先端AIチップ本体の規制に加え、中国顧客にGPUを貸し出す海外ネオクラウド（新興AIクラウド事業者）のGPU調達に米政府承認を義務付け、さらに先端露光装置だけでなくハイブリッドボンディングやTSV（シリコン貫通電極）など先端パッケージング製造装置も規制対象に含める。</p>
+<p>【誇張されている点・限界・注意点】<br/>トランプ大統領自身、直前まで「半導体株を大きく下げ、大規模な貿易戦争を招きかねない」「多くの問題を生む」と述べていた。中国側は世界の精製量の9割超を握るレアアース（希土類）の新たな輸出規制で報復する構えを見せており（2025年4月の3元素規制だけで輸出量は前年比50%減）、一方で米中は関税・レアアース規制を一時停止する「釜山合意」を2027年7月10日まで6か月延長したばかりという緊張関係にある。</p>
+<p>【なぜ重要か】<br/>クラウド経由のGPUアクセスや後工程パッケージング装置まで法制化で封じる動きは、2027年以降のAI計算資源の供給網とコスト構造を左右する。</p>
+<p>出典X投稿: <a href="https://x.com/akibablog/status/2136583639395926503">https://x.com/akibablog/status/2136583639395926503</a><br/>一次ソース（Reuters）: <a href="https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/">https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/</a><br/>一次ソース（SiliconANGLE）: <a href="https://siliconangle.com/2026/12/24/trump-says-he-will-sign-chip-focused-export-controls-modernization-act/">https://siliconangle.com/2026/12/24/trump-says-he-will-sign-chip-focused-export-controls-modernization-act/</a></p>
+<p>■ 4. AIが生み出した「数論的テンソル幾何」の独立検証論文と数学界の議論</p>
+<p>【何が新しいのか（事実・数値）】<br/>2026年11〜12月にOpenAIの非公開内部AIモデルが生み出した数学的枠組み「数論的テンソル幾何（Arithmetic Tensor Geometry）」をめぐり、12月23日に江藤徳宏氏による独立検証論文（arXiv:2612.39031）が公開された。同理論はStrassenの漸近スペクトルを土台にテンソル要素を低次元ユークリッド空間に配置し、複数点で情報を共有する「幾何学的コスト」（2次元では凸包の周長の半分×ビット数。正三角形3頂点で1ビット共有ならコスト1.5で最小全域木の2やシュタイナー木の約1.732より小さい）で下限を与えるもの。江藤論文は、拡張リーマン予想の証明を主張したOpenAIのプレプリント群とAlpöge氏らの理論が整数上のテンソルで本質的に接続していることを整理した。</p>
+<p>【誇張されている点・限界・注意点】<br/>拡張リーマン予想の証明が確定したわけではない。江藤論文は、和法則（sum law）を満たさないCrofton型汎関数では2つの素数について必要な数論的評価が破れること、そして全公理から所望の評価が導かれるかは依然として未解決（open）であることを明記している。</p>
+<p>【なぜ重要か】<br/>数学者・加藤文元氏がレヴィ＝ストロースの「ブリコラージュ」になぞらえて論じたように、AIが既存の抽象理論を組み替えて新枠組みを提示し、人間の数学者が公理の穴や接続を検証する新しい数学研究プロセスが現実化した転換点である。</p>
+<p>出典X投稿: <a href="https://x.com/miyayou/status/2136493814898642969">https://x.com/miyayou/status/2136493814898642969</a><br/>一次ソース（arXiv:2612.39031）: <a href="https://arxiv.org/abs/2612.39031">https://arxiv.org/abs/2612.39031</a><br/>一次ソース（概要解説）: <a href="https://en.wikipedia.org/wiki/Arithmetic_tensor_geometry">https://en.wikipedia.org/wiki/Arithmetic_tensor_geometry</a></p>
+<p>■ 5. 学術論文にAI捏造参考文献12万8,193件混入（コーネル大学『Nature』掲載調査）</p>
+<p>【何が新しいのか（事実・数値）】<br/>コーネル大学のYian Yin助教、arXiv創設者ポール・ギンスパーグ氏らの研究チームが2026年12月23日付『Nature』に発表した調査で、2025年だけで推計12万8,193件のAI捏造（ハルシネーション）参考文献が学術論文に混入していたと報告した。2020〜2025年の4大リポジトリ（arXiv、bioRxiv、SSRN、査読済みのPubMed Central）の論文250万本・引用1億1,100万件を照合した結果、2022年末以前は低水準で安定していた架空引用が2024年半ばに急増。特に計算機科学と社会科学で多く、少数の悪質論文に集中するのではなく多数の論文に1〜2件ずつ薄く広く混入（若手研究者に多い傾向）していた。さらに捏造引用は架空人物か「すでに著名な男性研究者」に偏って帰属されていた。</p>
+<p>【誇張されている点・限界・注意点】<br/>データベースと照合不能な引用から人的ミスや未登録文献を統計的に切り分けた「推計値」である点、また検索連動型AIの普及により引用ミス自体は改善しつつある点も著者らが言及している。</p>
+<p>【なぜ重要か】<br/>目に見える捏造引用が1件ある論文には他にも未検証のAI生成箇所が潜む可能性が高く、科学文献の信頼性維持には自動引用検証と査読プロセスの刷新が不可欠となっている。</p>
+<p>出典X投稿: <a href="https://x.com/akibablog/status/2136578070459072672">https://x.com/akibablog/status/2136578070459072672</a><br/>一次ソース（Cornell Chronicle公式発表）: <a href="https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations">https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations</a></p>
+<p>■ 6. AIとの5分対話で誤った政治的信念を29%が修正、ただし「人間の専門家」ラベルが上回る（PNAS Nexus）</p>
+<p>【何が新しいのか（事実・数値）】<br/>コーネル大学などの国際研究チームが2026年12月22日付『PNAS Nexus』に発表した事前登録済み実験（米国成人1,730人対象）で、2020年選挙不正疑惑や原発の危険性など根拠に乏しい政治的信念を持つ参加者がChatGPT-4oと数ターン（約5分）対話したところ、全体の29%が正確な見解へ態度を改め、確信度も有意に低下した。全員が同じChatGPT-4oと会話したにもかかわらず、相手のラベルを「ChatGPT-4o」「人間の専門家」「意見の異なる他の参加者」の3条件にランダム割り当てしたところ、「人間の専門家」ラベル群がAIラベル群・参加者ラベル群を有意に上回る説得効果を示した。</p>
+<p>【誇張されている点・限界・注意点】<br/>「AIの方が中立で客観的だから説得しやすい」という仮説は支持されず、むしろ政治的領域ではAIラベル自体が信頼性の制約になり得ることが示された。また、オンライン調査上での短期的な変化の測定であり、長期的な定着や感情的な日常SNS環境での再現性は今後の課題。</p>
+<p>【なぜ重要か】<br/>AIの議論の中身と「誰が言っているか」というソース手がかり（ラベル）の効果を切り分けた実証データであり、ファクトチェックへのAI活用の限界と、AIが人間の専門家を装った場合の情報操作リスクの両面を示している。</p>
+<p>出典X投稿: <a href="https://x.com/akibablog/status/2136580777253241169">https://x.com/akibablog/status/2136580777253241169</a><br/>一次ソース（PNAS Nexus / PMC）: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13894352/">https://pmc.ncbi.nlm.nih.gov/articles/PMC13894352/</a></p>]]></description>
+      <content:encoded><![CDATA[<p>目次<br/>00:00 1. 米AI規制の攻防：アルトマン氏の「連邦規制機関・知能上限」提案とハサビス案の頓挫<br/>02:10 2. ローカルLLM「GPT-OSS Swallow 20B RL v0.2」公開：128K文脈長化とエージェント強化学習<br/>04:59 3. 対中AI半導体輸出規制法案（Export Controls Modernization Act）にトランプ大統領が署名へ<br/>06:51 4. AIが生み出した「数論的テンソル幾何」の独立検証論文と数学界の議論<br/>08:59 5. 学術論文にAI捏造参考文献12万8,193件混入（コーネル大学『Nature』掲載調査）<br/>10:48 6. AIとの5分対話で誤った政治的信念を29%が修正、ただし「人間の専門家」ラベルが上回る（PNAS Nexus）</p>
+<p>2026年12月26日（土）Xダイジェスト＆ポッドキャスト（過去24時間のホームタイムライン・ブックマークから厳選・一次ソース裏取り済み）</p>
+<p>■ 1. 米AI規制の攻防：アルトマン氏の「連邦規制機関・知能上限」提案とハサビス案の頓挫</p>
+<p>【何が新しいのか（事実・数値）】<br/>OpenAIのサム・アルトマンCEOはX上で「モデルはすでに一部の重要領域で人間より賢くなっており、OpenAI自身も安全性検証のため能力向上ペースを意図的に落としている」と明言し、超知能を見据えた連邦AI規制機関の設立を5原則で提案した。対象を一握りの最先端企業に絞り、能力上限・セーフティケース（安全性の論証）提出・立ち入り検査を義務付け、将来的に「人間と比べてAIがどれだけ賢くなってよいか（limits on how smart AI can be relative to people）」の上限設定まで視野に入れている。一方、Google DeepMindのデミス・ハサビス氏が2026年半ばに提案し大統領令草案まで進んでいた業界出資・FINRA型のAI規制機関構想は、イーロン・マスク氏・ジェンスン・フアン氏・マーク・ザッカーバーグ氏の3氏によるトランプ大統領への働きかけで頓挫していたと報じられた。</p>
+<p>【誇張されている点・限界・注意点】<br/>「一握りの最先端企業のみ規制」という枠組みは、安全確保の側面と同時に、OpenAIやAnthropicなど既存大手にルール作りの権限が集中し、新規参入やオープンウェイト／ローカルLLMの障壁になりかねないとの懸念が強い（ハサビス案への反発も同じ構図）。法的規制機関が見送られた結果、現在は業界自主枠組み（Frontier Model Forum）が前面に出ている。</p>
+<p>【なぜ重要か】<br/>最先端AIの能力上限やデータセンター検査を連邦政府が握るか、業界自主規制にとどめるかという産業構造・未来予測の前提を左右する分岐点となっている。</p>
+<p>出典X投稿: <a href="https://x.com/sama/status/2135841878721589325">https://x.com/sama/status/2135841878721589325</a><br/>出典X投稿: <a href="https://x.com/bioshok3/status/2136536481531674931">https://x.com/bioshok3/status/2136536481531674931</a><br/>一次ソース（WSJ報道解説）: <a href="https://cryptobriefing.com/trump-rejects-hassabis-ai-regulator/">https://cryptobriefing.com/trump-rejects-hassabis-ai-regulator/</a></p>
+<p>■ 2. ローカルLLM「GPT-OSS Swallow 20B RL v0.2」公開：128K文脈長化とエージェント強化学習</p>
+<p>【何が新しいのか（事実・数値）】<br/>東京科学大学（岡崎研・横田研）と産総研のチームが2026年12月24日、OpenAIのオープンモデル「gpt-oss-20b」（総パラメータ約20.9B・32エキスパート中4活性化のMoE構造）をベースにした日本語特化モデル「GPT-OSS Swallow 20B RL v0.2」をApache 2.0ライセンスで公開した。最大文脈長をv0.1の64Kから128K（131,072トークン）へ倍増させ、検証可能報酬による強化学習（RLVR）でエージェント・ツール使用能力を強化。Swallow LLM Agent Leaderboard v2の全7タスク（日本語2・英語5）でベースモデルを上回り（日本語平均0.712→0.771、英語平均0.479→0.555）、実コード修正のSWE-Bench Proは0.099→0.311へ3倍超に伸びた。日本語タスクでは一回り大きいNVIDIA-Nemotron-3.5-Lightning-30B-A3B（0.738）も上回っている。</p>
+<p>【誇張されている点・限界・注意点】<br/>英語の関数呼び出し精度（BFCL v3）ではNemotronの0.708に対し0.563と14.5ポイント差がある。また現時点で公開されているのはBF16（41.83GB）のみで、v0.1で後日提供されたMXFP4量子化版は未公開のため、そのままローカル実行するには48GB〜80GB VRAM級GPUまたは24GB×2構成が必要（量子化版待ち）。</p>
+<p>【なぜ重要か】<br/>継続事前学習（CPT）・教師あり微調整（SFT）・強化学習（RL）の3段階すべてがApache 2.0で公開されており、商用モデルで拒否・制限されがちな用途を含め、手元でカスタマイズ可能な日本語エージェント／長文処理ローカルLLMの有力基盤となる。</p>
+<p>出典X投稿: <a href="https://x.com/akibablog/status/2136578449200562509">https://x.com/akibablog/status/2136578449200562509</a><br/>一次ソース（Swallow LLM公式）: <a href="https://swallow-llm.github.io/gptoss-swallow.ja.html">https://swallow-llm.github.io/gptoss-swallow.ja.html</a><br/>一次ソース（詳細ベンチマーク検証）: <a href="https://i10x.ai/news/gpt-oss-swallow-20b-rl-v02-128k-agent-benchmarks">https://i10x.ai/news/gpt-oss-swallow-20b-rl-v02-128k-agent-benchmarks</a></p>
+<p>■ 3. 対中AI半導体輸出規制法案（Export Controls Modernization Act）にトランプ大統領が署名へ</p>
+<p>【何が新しいのか（事実・数値）】<br/>米下院が331対0の全会一致で可決した「輸出管理近代化法（Export Controls Modernization Act）」について、トランプ大統領がNBCニュースの取材で署名する意向を表明した。先端AIチップ本体の規制に加え、中国顧客にGPUを貸し出す海外ネオクラウド（新興AIクラウド事業者）のGPU調達に米政府承認を義務付け、さらに先端露光装置だけでなくハイブリッドボンディングやTSV（シリコン貫通電極）など先端パッケージング製造装置も規制対象に含める。</p>
+<p>【誇張されている点・限界・注意点】<br/>トランプ大統領自身、直前まで「半導体株を大きく下げ、大規模な貿易戦争を招きかねない」「多くの問題を生む」と述べていた。中国側は世界の精製量の9割超を握るレアアース（希土類）の新たな輸出規制で報復する構えを見せており（2025年4月の3元素規制だけで輸出量は前年比50%減）、一方で米中は関税・レアアース規制を一時停止する「釜山合意」を2027年7月10日まで6か月延長したばかりという緊張関係にある。</p>
+<p>【なぜ重要か】<br/>クラウド経由のGPUアクセスや後工程パッケージング装置まで法制化で封じる動きは、2027年以降のAI計算資源の供給網とコスト構造を左右する。</p>
+<p>出典X投稿: <a href="https://x.com/akibablog/status/2136583639395926503">https://x.com/akibablog/status/2136583639395926503</a><br/>一次ソース（Reuters）: <a href="https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/">https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/</a><br/>一次ソース（SiliconANGLE）: <a href="https://siliconangle.com/2026/12/24/trump-says-he-will-sign-chip-focused-export-controls-modernization-act/">https://siliconangle.com/2026/12/24/trump-says-he-will-sign-chip-focused-export-controls-modernization-act/</a></p>
+<p>■ 4. AIが生み出した「数論的テンソル幾何」の独立検証論文と数学界の議論</p>
+<p>【何が新しいのか（事実・数値）】<br/>2026年11〜12月にOpenAIの非公開内部AIモデルが生み出した数学的枠組み「数論的テンソル幾何（Arithmetic Tensor Geometry）」をめぐり、12月23日に江藤徳宏氏による独立検証論文（arXiv:2612.39031）が公開された。同理論はStrassenの漸近スペクトルを土台にテンソル要素を低次元ユークリッド空間に配置し、複数点で情報を共有する「幾何学的コスト」（2次元では凸包の周長の半分×ビット数。正三角形3頂点で1ビット共有ならコスト1.5で最小全域木の2やシュタイナー木の約1.732より小さい）で下限を与えるもの。江藤論文は、拡張リーマン予想の証明を主張したOpenAIのプレプリント群とAlpöge氏らの理論が整数上のテンソルで本質的に接続していることを整理した。</p>
+<p>【誇張されている点・限界・注意点】<br/>拡張リーマン予想の証明が確定したわけではない。江藤論文は、和法則（sum law）を満たさないCrofton型汎関数では2つの素数について必要な数論的評価が破れること、そして全公理から所望の評価が導かれるかは依然として未解決（open）であることを明記している。</p>
+<p>【なぜ重要か】<br/>数学者・加藤文元氏がレヴィ＝ストロースの「ブリコラージュ」になぞらえて論じたように、AIが既存の抽象理論を組み替えて新枠組みを提示し、人間の数学者が公理の穴や接続を検証する新しい数学研究プロセスが現実化した転換点である。</p>
+<p>出典X投稿: <a href="https://x.com/miyayou/status/2136493814898642969">https://x.com/miyayou/status/2136493814898642969</a><br/>一次ソース（arXiv:2612.39031）: <a href="https://arxiv.org/abs/2612.39031">https://arxiv.org/abs/2612.39031</a><br/>一次ソース（概要解説）: <a href="https://en.wikipedia.org/wiki/Arithmetic_tensor_geometry">https://en.wikipedia.org/wiki/Arithmetic_tensor_geometry</a></p>
+<p>■ 5. 学術論文にAI捏造参考文献12万8,193件混入（コーネル大学『Nature』掲載調査）</p>
+<p>【何が新しいのか（事実・数値）】<br/>コーネル大学のYian Yin助教、arXiv創設者ポール・ギンスパーグ氏らの研究チームが2026年12月23日付『Nature』に発表した調査で、2025年だけで推計12万8,193件のAI捏造（ハルシネーション）参考文献が学術論文に混入していたと報告した。2020〜2025年の4大リポジトリ（arXiv、bioRxiv、SSRN、査読済みのPubMed Central）の論文250万本・引用1億1,100万件を照合した結果、2022年末以前は低水準で安定していた架空引用が2024年半ばに急増。特に計算機科学と社会科学で多く、少数の悪質論文に集中するのではなく多数の論文に1〜2件ずつ薄く広く混入（若手研究者に多い傾向）していた。さらに捏造引用は架空人物か「すでに著名な男性研究者」に偏って帰属されていた。</p>
+<p>【誇張されている点・限界・注意点】<br/>データベースと照合不能な引用から人的ミスや未登録文献を統計的に切り分けた「推計値」である点、また検索連動型AIの普及により引用ミス自体は改善しつつある点も著者らが言及している。</p>
+<p>【なぜ重要か】<br/>目に見える捏造引用が1件ある論文には他にも未検証のAI生成箇所が潜む可能性が高く、科学文献の信頼性維持には自動引用検証と査読プロセスの刷新が不可欠となっている。</p>
+<p>出典X投稿: <a href="https://x.com/akibablog/status/2136578070459072672">https://x.com/akibablog/status/2136578070459072672</a><br/>一次ソース（Cornell Chronicle公式発表）: <a href="https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations">https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations</a></p>
+<p>■ 6. AIとの5分対話で誤った政治的信念を29%が修正、ただし「人間の専門家」ラベルが上回る（PNAS Nexus）</p>
+<p>【何が新しいのか（事実・数値）】<br/>コーネル大学などの国際研究チームが2026年12月22日付『PNAS Nexus』に発表した事前登録済み実験（米国成人1,730人対象）で、2020年選挙不正疑惑や原発の危険性など根拠に乏しい政治的信念を持つ参加者がChatGPT-4oと数ターン（約5分）対話したところ、全体の29%が正確な見解へ態度を改め、確信度も有意に低下した。全員が同じChatGPT-4oと会話したにもかかわらず、相手のラベルを「ChatGPT-4o」「人間の専門家」「意見の異なる他の参加者」の3条件にランダム割り当てしたところ、「人間の専門家」ラベル群がAIラベル群・参加者ラベル群を有意に上回る説得効果を示した。</p>
+<p>【誇張されている点・限界・注意点】<br/>「AIの方が中立で客観的だから説得しやすい」という仮説は支持されず、むしろ政治的領域ではAIラベル自体が信頼性の制約になり得ることが示された。また、オンライン調査上での短期的な変化の測定であり、長期的な定着や感情的な日常SNS環境での再現性は今後の課題。</p>
+<p>【なぜ重要か】<br/>AIの議論の中身と「誰が言っているか」というソース手がかり（ラベル）の効果を切り分けた実証データであり、ファクトチェックへのAI活用の限界と、AIが人間の専門家を装った場合の情報操作リスクの両面を示している。</p>
+<p>出典X投稿: <a href="https://x.com/akibablog/status/2136580777253241169">https://x.com/akibablog/status/2136580777253241169</a><br/>一次ソース（PNAS Nexus / PMC）: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13894352/">https://pmc.ncbi.nlm.nih.gov/articles/PMC13894352/</a></p>]]></content:encoded>
+      <enclosure url="https://motoso.github.io/x-digest-podcast/episodes/2026-12-26.mp3" length="12126308" type="audio/mpeg"/>
+      <itunes:title>2026年12月26日 Xダイジェスト：米AI規制の攻防・Swallow 20B RL v0.2・対中半導体規制・数論的テンソル幾何ほか</itunes:title>
+      <itunes:duration>00:12:37</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://motoso.github.io/x-digest-podcast/cover.png"/>
+    </item>
     <item>
       <title>2026/12/25 Xダイジェスト：Anthropic Claude Conjectures特許論争／NVIDIA Async RL論文／初代マリオ90秒切りACE／AMD旧CPU向けGCC最適化／詰将棋アプリ「浪速詰」</title>
       <link>https://motoso.github.io/x-digest-podcast/#2026-12-25</link>
