@@ -88,6 +88,9 @@ def main():
     eps.append(ep)
     build_feed.save_episodes(eps)
     build_feed.build_all()
+    # build_all embeds ID3 chapters when the show notes contain a timestamp TOC,
+    # which changes the MP3 byte length. Re-read the published size.
+    size = os.path.getsize(dest)
     print(f"episode {date}: {size} bytes, {duration:.3f} s ({build_feed.hms(duration)}); total {len(eps)} episodes")
 
     ET.parse(os.path.join(ROOT, "feed.xml"))  # validate

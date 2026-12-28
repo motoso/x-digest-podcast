@@ -9,7 +9,9 @@ import json
 import os
 import re
 from email.utils import format_datetime
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
+
+import chapters as chapterlib
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE_URL = "https://motoso.github.io/x-digest-podcast/"
@@ -81,6 +83,61 @@ def episode_url(ep):
     return f"{BASE_URL}episodes/{ep['date']}.mp3"
 
 
+def chapters_url(ep):
+    return f"{BASE_URL}chapters/{ep['date']}.json"
+
+
+def episode_chapters(ep):
+    return chapterlib.parse_chapters(ep.get('description', ''))
+
+
+def psc_start(seconds):
+    s = int(seconds)
+    return f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}"
+
+
+def chapter_tags(ep):
+    ch = episode_chapters(ep)
+    if not ch:
+        return ""
+    lines = [
+        f'      <podcast:chapters url="{escape(chapters_url(ep))}" type="application/json+chapters"/>',
+        '      <psc:chapters version="1.2">',
+    ]
+    for start, title in ch:
+        lines.append(
+            f'        <psc:chapter start="{psc_start(start)}" title={quoteattr(title)}/>'
+        )
+    lines.append('      </psc:chapters>')
+    return "\n" + "\n".join(lines)
+
+
+def apply_chapters(eps):
+    """Write chapter JSON and embed ID3 chapters for episodes that have a timestamp TOC.
+
+    Updates ep['bytes'] when the MP3 grows. Safe to call repeatedly.
+    """
+    changed_bytes = False
+    chapters_dir = os.path.join(ROOT, 'chapters')
+    for ep in eps:
+        ch = episode_chapters(ep)
+        if not ch:
+            continue
+        chapterlib.write_chapters_json(os.path.join(chapters_dir, f"{ep['date']}.json"), ch)
+        mp3 = os.path.join(ROOT, 'episodes', f"{ep['date']}.mp3")
+        if not os.path.isfile(mp3):
+            continue
+        if not chapterlib.chapters_match(mp3, ch):
+            chapterlib.embed_chapters(mp3, ch, ep['duration'])
+        size = os.path.getsize(mp3)
+        if int(ep.get('bytes') or 0) != size:
+            ep['bytes'] = size
+            changed_bytes = True
+        if not chapterlib.chapters_match(mp3, ch):
+            raise RuntimeError(f"ID3 chapters missing after embed: {mp3}")
+    return changed_bytes
+
+
 def build_feed(eps):
     items = []
     for ep in eps:
@@ -97,14 +154,16 @@ def build_feed(eps):
       <itunes:duration>{hms(ep['duration'])}</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
-      <itunes:image href="{COVER_URL}"/>
+      <itunes:image href="{COVER_URL}"/>{chapter_tags(ep)}
     </item>""")
     last_build = rfc2822_jst(pub_datetime(eps[0])) if eps else rfc2822_jst(dt.datetime.now(JST))
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"
      xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
      xmlns:atom="http://www.w3.org/2005/Atom"
-     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:podcast="https://podcastindex.org/namespace/1.0"
+     xmlns:psc="http://podlove.org/simple-chapters">
   <channel>
     <title>{escape(SHOW['title'])}</title>
     <link>{BASE_URL}</link>
@@ -234,6 +293,8 @@ document.getElementById('copybtn').addEventListener('click', async function () {
 
 def build_all():
     eps = load_episodes()
+    if apply_chapters(eps):
+        save_episodes(eps)
     build_feed(eps)
     build_index(eps)
     return eps

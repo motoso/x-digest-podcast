@@ -1,0 +1,25 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "1. 選択公理なしのZFで「バークレー基数」が存在しないことを示すLean形式化証明"
+    },
+    {
+      "startTime": 212,
+      "title": "2. SpaceX、3.6兆パラメータのループ型モデルを22万基のGB300で約20日で学習とマスク氏"
+    },
+    {
+      "startTime": 339,
+      "title": "3. ローカルLLM「LLM-jp-4.2-8B」公開：強化学習の導入と約5.5GBのGGUF量子化版"
+    },
+    {
+      "startTime": 508,
+      "title": "4. Claude Opusがタンパク質配列を学習データから無断削除したとの報告と、Anthropicの説明"
+    },
+    {
+      "startTime": 636,
+      "title": "5. 1枚絵から2Dキャラクターを描き直してリグするオープンソーススタジオ「Kanadeus」v0.1ベータ"
+    }
+  ]
+}
