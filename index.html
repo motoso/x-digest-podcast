@@ -57,12 +57,49 @@
     <p style="margin-bottom:0"><a class="btn" href="feed.xml">feed.xml を開く</a></p>
   </section>
 
-  <h2 style="margin:28px 4px 14px">エピソード一覧（12件）</h2>
+  <h2 style="margin:28px 4px 14px">エピソード一覧（13件）</h2>
+    <article class="episode" id="2026-12-29">
+      <div class="meta">2026/12/29 ・ 00:11:18 ・ 10.4 MB</div>
+      <h2>2026/12/29 Xダイジェスト：Claudeデスクトップの端末チェック停止、米輸出管理法の成立へ、Geminiの暗号解読制限、MAGI-2公開、sci-llm-jp</h2>
+      <audio controls preload="metadata" src="episodes/2026-12-29.mp3"></audio>
+      <details open>
+        <summary>ショーノート</summary>
+        <div class="notes"><p>目次<br/>00:00 1. Anthropic、Claudeデスクトップの端末チェック「Umber Finch」を認めて停止<br/>03:29 2. 米「2026年輸出管理近代化法」、トランプ氏は署名せずに成立容認<br/>05:41 3. Google DeepMind、Geminiに暗号解読を止める安全策を導入<br/>07:16 4. Sand AI、4820億パラメータの音声付き動画生成モデル「MAGI-2」の重みを公開<br/>09:27 5. 国立情報学研究所、学術特化の8B推論モデル「sci-llm-jp-4-8b-thinking」を公開</p>
+<p>2026年12月29日（火）Xダイジェスト＆ポッドキャスト（過去24時間のホームタイムライン・ブックマークから厳選・一次ソース裏取り済み）</p>
+<p>■ 1. Anthropic、Claudeデスクトップの端末チェック「Umber Finch」を認めて停止</p>
+<p>【何が新しいのか（事実・数値）】<br/>Claudeデスクトップ向けプラグイン基盤 LiteLoaderCC の開発者が、アプリ内の暗号化ファイル umber-finch.bin を解読して報告書を公開した。ログインの約30秒後にサーバーから届く鍵（AES-256-GCM）で、61,712バイトのWebAssemblyが開く。単体実行では Windows に153回のシステム問い合わせを行い、136項目・8,291バイトのレポートを生成した。対象は MachineGuid などの端末ID、CPU・GPU・マザーボード・BIOS、TPM公開鍵、BitLocker・Defender・Secure Boot の状態、読み込み中のモジュール・環境変数・ユーザー名、ネットワーク・プロキシ・hosts、仮想マシンの痕跡、5秒間のキー・マウス操作の回数（入力内容は取らない）。Anthropic で Claude Code に携わる Addy Osmani 氏が12月27日に X で、一部のデスクトップアカウントでのテストであること、目的はアカウントファームと転売の検出であること、チャットは読んでいないこと、テストは停止したことを説明した。</p>
+<p>【誇張されている点・限界・注意点】<br/>実際のセッションでサーバーが要求したのは26項目で、153回は単体で全部を動かした場合の数字。macOS版は研究者がコードを読んだだけで実行していない。Claude Code（CLI）からはこのモジュールは見つかっていない（Android版には Play Integrity を使う別の端末チェックがある）。「秘密裏の全データ収集」「マルウェア」という拡散ポストの言い方は強すぎる。一方、Anthropic は公式ブログ・ヘルプ記事を出しておらず、対象アカウント数、データの保存有無、最新版にモジュールが残っているかは不明。プライバシーポリシーにも、サーバーの指示で動く暗号化モジュールの記載はない。利用者が止める設定もなかった。</p>
+<p>【なぜ重要か】<br/>安全性と透明性を掲げる会社が、説明なしに端末の深い情報を取る仕組みを配布していた。開発に使うアプリが外に何を送っているか、自分で確認する必要があるという実務上の教訓になる。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137630896304136482">https://x.com/i/status/2137630896304136482</a><br/>出典X投稿: <a href="https://x.com/i/status/2137349136320229473">https://x.com/i/status/2137349136320229473</a><br/>出典X投稿: <a href="https://x.com/i/status/2137028909870858703">https://x.com/i/status/2137028909870858703</a><br/>一次ソース（解析報告のリポジトリ）: <a href="https://github.com/LiteLoaderCC/LiteloaderCC">https://github.com/LiteLoaderCC/LiteloaderCC</a><br/>一次ソース（Osmani氏の説明と解析内容の整理）: <a href="https://www.datastudios.org/post/anthropic-turns-off-umber-finch-device-check-claude-desktop">https://www.datastudios.org/post/anthropic-turns-off-umber-finch-device-check-claude-desktop</a></p>
+<p>■ 2. 米「2026年輸出管理近代化法」、トランプ氏は署名せずに成立容認</p>
+<p>【何が新しいのか（事実・数値）】<br/>上下両院が全会一致で可決した Export Controls Modernization Act of 2026（S. 6088）について、トランプ大統領は12月27日（米国時間）、「不要で、中国との関係を深く傷つける」として署名しないが、拒否権も使わず成立を容認すると投稿した。法案は12月21日に送付されており、日曜を除く10日以内に署名も拒否もしなければ自動成立するため、1月1日に成立する見通し。6本の法案（AI OVERWATCH Act、MATCH Act、Chip Security Act、BIS Licensing Efficiency Act、Export Controls Enforcement Act、BLADE Act）をまとめたもので、先端AIチップ輸出の新たな許可制、AI計算資源へのリモートアクセス制限、同盟国への製造装置規制の働きかけ、横流し防止のセキュリティ機能の要求、違反の時効延長と罰則強化を含む。</p>
+<p>【誇張されている点・限界・注意点】<br/>トランプ氏は3日前にNBCに「署名する」と話していた。米中は直前に貿易合意を6か月延長し、米政権は新たな技術規制を課さないと約束している。「第三次世界大戦の引き金になる」とホワイトハウスが議員に伝えたという話は、匿名の関係者を情報源とする報道。法律の運用は商務省が担うため、実際の規制の強さは今後の実施規則に左右される。</p>
+<p>【なぜ重要か】<br/>これまで政権の裁量で動いていた輸出規制が法律として固定される。1月からは民主党が両院の多数派となり、さらに強い規制を求める声もある。中国のAI開発が確保できる計算資源の前提が、政権方針と関係なく法律で決まっていく。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137301643721076824">https://x.com/i/status/2137301643721076824</a><br/>出典X投稿: <a href="https://x.com/i/status/2137420492864995678">https://x.com/i/status/2137420492864995678</a><br/>一次ソース（NBC News）: <a href="https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142">https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142</a><br/>一次ソース（InsideTrade）: <a href="https://insidetrade.com/daily-news/trump-will-allow-export-control-bill-become-law-not-sign-it">https://insidetrade.com/daily-news/trump-will-allow-export-control-bill-become-law-not-sign-it</a><br/>一次ソース（法案の条項整理、Covington Global Policy Watch）: <a href="https://www.globalpolicywatch.com/2026/12/congress-passes-tighter-chip-export-controls-in-final-hours-of-119th-congress/">https://www.globalpolicywatch.com/2026/12/congress-passes-tighter-chip-export-controls-in-final-hours-of-119th-congress/</a></p>
+<p>■ 3. Google DeepMind、Geminiに暗号解読を止める安全策を導入</p>
+<p>【何が新しいのか（事実・数値）】<br/>Google DeepMind は12月27日、生成AIの禁止用途ポリシーを改め、広く使われている暗号の安全性を下げる用途を明確に禁止すると発表した。最新の Gemini（Carbon と Neon）で、(1) 広く使われる暗号方式の解読、(2) 暗号の前提となる計算困難性の仮定を弱めること、(3) 暗号に影響する形で計算量クラス間の差を縮めること、を止める安全策の展開を始めた。背景には、AIを使った暗号解読の進展と、12月2日の米NSA・CISA・国家サイバー長官室による耐量子暗号への移行加速の勧告がある。</p>
+<p>【誇張されている点・限界・注意点】<br/>防御側の作業（耐量子暗号への移行、セキュリティレビューなど）、教科書レベルの暗号学習、数学の証明の生成と検証は引き続き可能としている。ただし(3)の線引きは広く、純粋な計算量理論の研究と重なる。DeepMind 自身も不要な拒否が起きうると認めている。X では「特定の数学的真理はもう一般人のものではない」という皮肉が拡散した。</p>
+<p>【なぜ重要か】<br/>AIの数学能力が実際の暗号を脅かす水準に来たという認識を、大手ラボが公式に示した。数学研究の一部が、CBRN（化学・生物・放射性物質・核）と同じ扱いで制限され始めた。商用モデルで断られるテーマが増えれば、制限の少ないローカルモデルへの需要も高まる。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137258182728921123">https://x.com/i/status/2137258182728921123</a><br/>一次ソース（Google DeepMind ブログ）: <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/</a></p>
+<p>■ 4. Sand AI、4820億パラメータの音声付き動画生成モデル「MAGI-2」の重みを公開</p>
+<p>【何が新しいのか（事実・数値）】<br/>Sand AI が MAGI-2 の重みと推論コードを公開した。総パラメータ482B、1トークンあたり約27Bが動く MoE（専門家混合：多数の小さなネットワークのうち入力ごとに一部だけを使う方式）。40層、256の専門家から8つを選ぶ。映像・音声・文章のトークンを共通の時間軸に並べ、音と映像を1回で同時に生成する。文章→動画、最初のフレーム指定→動画、参照画像・動画・音声→動画に対応。540p/720p、25または12.5fps、44.1kHzステレオ音声。16ステップで生成し、CFG（指示への忠実さを上げるため計算を2回走らせる手法）は不要。</p>
+<p>【誇張されている点・限界・注意点】<br/>手元では動かない。重みは bf16 で約965GB、推論には約240GBのGPUを8枚使い、80GBや141GBのGPUには載らないと明記。テキストエンコーダーに Qwen3.5-27B（56GB）も別途必要。ライセンス（MAGI Model Community License v1.0）は非営利利用のみ無料で、営利企業の利用は社内評価も含め書面契約が必要。MAGI-2 と生成物を他モデルの学習・蒸留に使うことも禁止。「open source」と言っても OSI 的なオープンソースではない。</p>
+<p>【なぜ重要か】<br/>音声同期まで含む最先端級の動画生成モデルの重みが公開された。研究目的の量子化や蒸留（小さいモデルに性能を移すこと）の出発点になりうる。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137579376325886436">https://x.com/i/status/2137579376325886436</a><br/>一次ソース（Hugging Face モデルカード）: <a href="https://huggingface.co/sand-ai/MAGI-2">https://huggingface.co/sand-ai/MAGI-2</a><br/>一次ソース（GitHub 推論コード）: <a href="https://github.com/SandAI-org/MAGI-2">https://github.com/SandAI-org/MAGI-2</a></p>
+<p>■ 5. 国立情報学研究所、学術特化の8B推論モデル「sci-llm-jp-4-8b-thinking」を公開</p>
+<p>【何が新しいのか（事実・数値）】<br/>NII の LLM-jp 学術ドメインWG が、日本語・英語対応の学術向け推論モデルを12月28日に公開した。llm-jp-4-8b-base をもとに、学術文書での継続事前学習、2段階の教師ありファインチューニング（1段目は長い推論過程、2段目はエージェント・プログラミング・ツール利用）、2段階の RLVR（正解を機械判定できる問題での強化学習）を行った。11の学術系データセットをまとめた SciBench v1.1 の平均は、ブログで64.9（llm-jp-4.1-8b-thinking 53.2、Qwen3-8B 思考モード 59.9）、モデルカードで65.8（同54.5、60.6）。GPQA Diamond（大学院レベルの科学問題）は英語68.5・日本語68.6で、Qwen3-8B の59.6・54.9を上回る。コンテキスト長65,536トークン、総パラメータ約8.59B。</p>
+<p>【誇張されている点・限界・注意点】<br/>より新しい Qwen3.5-9B（平均73.7）は SciCode-Verified と AdaXEval を除く全項目で上回る。評価は研究チーム自身のベンチマーク群での数字で、ブログとモデルカードで平均値が少し違う。難問では推論に数万トークンを使うため、手元で動かすならメモリと時間に余裕が必要。推奨設定は reasoning_effort="high"、温度0.6。</p>
+<p>【なぜ重要か】<br/>8Bは4ビット量子化すれば一般的なGPUに収まるサイズで、学習手順と評価内訳が公開された国産モデル。日本語の専門文書を手元で扱う用途の選択肢になる。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137479124176208178">https://x.com/i/status/2137479124176208178</a><br/>一次ソース（LLMC テックブログ）: <a href="https://llmc.nii.ac.jp/en/llm-jp/blog/sci-llm-jp-4-8b-thinking/">https://llmc.nii.ac.jp/en/llm-jp/blog/sci-llm-jp-4-8b-thinking/</a><br/>一次ソース（Hugging Face モデルカード）: <a href="https://huggingface.co/llm-jp/sci-llm-jp-4-8b-thinking">https://huggingface.co/llm-jp/sci-llm-jp-4-8b-thinking</a></p>
+<p>音声: Muse（連絡板経由で生成）</p></div>
+      </details>
+      <a class="dl" href="episodes/2026-12-29.mp3" download>MP3をダウンロード</a>
+    </article>
     <article class="episode" id="2026-12-28">
       <div class="meta">2026/12/28 ・ 00:10:14 ・ 9.4 MB</div>
       <h2>2026年12月28日 Xダイジェスト：OpenAIのBSD予想の強い形の証明主張・マンデルブロ集合の局所連結性のLean証明・Muse Glimmer 1.5無検閲版V2・Flash4DGSのAMD内蔵GPU実装</h2>
-      <audio controls preload="metadata" src="episodes/2026-12-28.mp3"></audio>
-      <details open>
+      <audio controls preload="none" src="episodes/2026-12-28.mp3"></audio>
+      <details >
         <summary>ショーノート</summary>
         <div class="notes"><p>目次<br/>00:00 1. OpenAI、ミレニアム懸賞問題「BSD予想」の強い形の証明を主張：原稿8本とLean形式化、独立検査は進行中<br/>03:09 2. マンデルブロ集合の局所連結性：ClaudeエージェントによるLean証明と独立した再ビルド<br/>05:24 3. ローカルLLM「Muse Glimmer 1.5 30B」無検閲版V2：拒否除去を保ったまま性能劣化と思考の冗長化を低減<br/>07:47 4. 4Dガウシアンスプラッティング「Flash4DGS」をAMD Strix Haloの内蔵GPUで動かす独立実装</p>
 <p>2026年12月28日（月）Xダイジェスト＆ポッドキャスト（過去24時間のホームタイムライン・ブックマークから厳選・一次ソース裏取り済み）</p>
