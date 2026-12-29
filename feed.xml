@@ -11,7 +11,7 @@
     <atom:link href="https://motoso.github.io/x-digest-podcast/feed.xml" rel="self" type="application/rss+xml"/>
     <description>毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。</description>
     <language>ja</language>
-    <lastBuildDate>Tue, 29 Dec 2026 07:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:00:00 +0900</lastBuildDate>
     <generator>build_feed.py</generator>
     <itunes:author>motoso</itunes:author>
     <itunes:summary>毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。</itunes:summary>
@@ -24,6 +24,98 @@
       <title>毎朝Xダイジェスト（AI・テクノロジー・数学）</title>
       <link>https://motoso.github.io/x-digest-podcast/</link>
     </image>
+    <item>
+      <title>2026/12/30 Xダイジェスト：匿名1816万行Lean証明とMIT検証、Gemini 4コード流出、MAGI-2が家庭用GPUへ、fisher.testのp値、PMX Forge</title>
+      <link>https://motoso.github.io/x-digest-podcast/#2026-12-30</link>
+      <guid isPermaLink="false">x-digest-podcast-2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 07:00:00 +0900</pubDate>
+      <description><![CDATA[<p>目次<br/>00:00 1. 匿名の1816万行Lean証明、ラングランズ対応を主張（MITで検証中）<br/>02:45 2. Google、テスト環境に侵入されGemini 4のコードを持ち出される<br/>04:35 3. MAGI-2、2ビット量子化とSSD読み込みで家庭用GPUでも動作<br/>06:52 4. Rのfisher.testとfexactに、p値が大きく出すぎる例<br/>08:36 5. 3Dモデル用ツール「PMX Forge 0.9.0」、頭や揺れものの設定をお手本から写す</p>
+<p>1. 匿名の1816万行Lean証明、ラングランズ対応を主張</p>
+<p>匿名のGitHubアカウント constantterm が、Lean（証明をコンピューターに1行ずつ検査させる証明支援系）のリポジトリ gln を公開。12万9496ファイル・18,164,373行で、GL_nのラングランズ対応、ラマヌジャン・セルバーグ予想、大リーマン予想などを証明したと主張している。論文も作者名も手法の説明もない。</p>
+<p>MITのAndrew Sutherland氏が、ネットワークを切ったマシンでビルドし、ソースを受け取らない別マシンで証明だけを検査する独立検証を実施。12/29 15:31 UTC時点で8検査中5合格、1実行中（comparator）、2は出力約100GBが検査器の容量を超えて判定なし。却下はゼロ。使う公理はLean標準の3つ（propext、Classical.choice、Quot.sound）だけ。</p>
+<p>限界：検査で分かるのは「作者の問題文の定理が証明されている」ことまで。問題文はMathlibの上に作者自身が書いた37,779行の定義に乗っていて、それが数学者の言う命題と同じ意味かは未監査（Sutherland氏のページにも明記）。誰が作ったのか、AIが関わったのかも不明。</p>
+<p>重要な理由：もし定義の監査も通れば、数学研究の進め方が変わる。次の焦点は専門家による定義の確認。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137906589948416310">https://x.com/i/status/2137906589948416310</a> 、 <a href="https://x.com/i/status/2137900803532947916">https://x.com/i/status/2137900803532947916</a></p>
+<p>一次ソース: <a href="https://math.mit.edu/~drew/gln/">https://math.mit.edu/~drew/gln/</a> 、 <a href="https://github.com/constantterm/gln">https://github.com/constantterm/gln</a></p>
+<p>2. Google、テスト環境に侵入されGemini 4のコードを持ち出される</p>
+<p>Googleは12/29、12/24〜25にGeminiのモデルを置いた独立したクラウドのテスト環境へ侵入されたと発表。社員の認証情報に関わる脆弱性を使われ、Gemini 4 HydrogenとGemini 4 Carbonの、あるバージョンのコードのコピーを持ち出された。モデルの改ざん、内部関係者の関与、顧客・ユーザー・学習データへのアクセス、未発表モデルへのアクセスの形跡はないとしている。CNETによれば米SECへの届け出もある。</p>
+<p>注意点：Xでは「ソースコードが盗まれた」と広まっているが、公式の表現は「モデルのコードのコピー」。学習済みの重みが含まれるかは書かれていない。重みが出ていれば安全対策を外して動かせるが、コードだけなら影響はずっと小さい。</p>
+<p>重要な理由：Googleは、モデルの蒸留（強いモデルの出力を集めて別モデルに真似させること）や持ち出しを狙う攻撃が業界全体で相次いでいると明言した。先端モデルが盗む価値のある資産として狙われていることを、大手が公式に認めた形。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137932953179267531">https://x.com/i/status/2137932953179267531</a> 、 <a href="https://x.com/i/status/2137950229207064802">https://x.com/i/status/2137950229207064802</a></p>
+<p>一次ソース: <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/</a> 、 <a href="https://www.cnet.com/tech/services-and-software/gemini-4-code-stolen/">https://www.cnet.com/tech/services-and-software/gemini-4-code-stolen/</a></p>
+<p>3. MAGI-2、2ビット量子化とSSD読み込みで家庭用GPUでも動作</p>
+<p>昨日「手元では動かない」と伝えた、総482B・稼働約27BのMoE動画モデルMAGI-2（音声付き）について、非公式のComfyUI拡張が公開された。条件はNVIDIAの12GB以上のGPU、メインメモリ32GB以上、空き150GBのNVMe SSD。重みを2ビット程度に量子化（数値を粗く丸めて縮める処理）して約128GiBにし、GPUに乗らない部分を毎ステップSSDとメインメモリから読み込む。</p>
+<p>作者の実測（RTX 5090、5秒の動画）：640×352・LoRAで6ステップに短縮して約3分13秒、1280×720で約8分36秒（いずれもメインメモリ188GB）。別の解説記事では、RTX 4090で848×480の5秒動画に21〜31分という報告も紹介されている。メモリが少ないほどSSD読み込みが増えて遅くなる。</p>
+<p>限界：Seedance 2.5並みとされた評価（Artificial AnalysisのElo 1156）は量子化前のモデルのもので、2ビット版で同じ品質が出る保証はない。ライセンスは非営利に限られる。</p>
+<p>重要な理由：巨大なMoEでも、働く部分が小さければ量子化とストリーミングで1枚のGPUに降りてくる。公開から1日でそうなった。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137694632318484836">https://x.com/i/status/2137694632318484836</a></p>
+<p>一次ソース: <a href="https://github.com/alisson-anjos/MAGI-2-ComfyUI">https://github.com/alisson-anjos/MAGI-2-ComfyUI</a> 、 <a href="https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/docs/YOUR_PC.md">https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/docs/YOUR_PC.md</a> 、 <a href="https://digialps.com/magi-2-vram-gpu-requirements/">https://digialps.com/magi-2-vram-gpu-requirements/</a></p>
+<p>4. Rのfisher.testとfexactに、p値が大きく出すぎる例</p>
+<p>奥村晴彦氏が、2×2の表 [[82, 83], [177, 260]] で、フィッシャーの正確検定（すべての並び方の確率を足して偏りの起こりやすさを正確に出す検定）のp値を、Rのfisher.testとPythonのfexactが0.0525と返すと報告した。厳密な分数計算とSciPyでは0.0430で、5%基準では有意と非有意が入れ替わる。</p>
+<p>原因：Rのコードは丸め誤差に備え、確率が相対的に1e-7まで違う表を「同じ確率」とみなしてp値に足す。この例では、観測した表より確率がわずかに（相対で約6.64e-8）大きい表がその範囲に入り、余分に足されていた。意図した仕組みなので、起きるかどうかは表の数字しだい。</p>
+<p>注意点：0.05で線を引くこと自体の問題は報告者も指摘している。fexactへの報告は未回答。</p>
+<p>重要な理由：論文や臨床の解析でRの結果をそのまま報告することは多い。境目のp値が出たらSciPyや厳密計算で確かめる価値がある。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137815429515231600">https://x.com/i/status/2137815429515231600</a></p>
+<p>一次ソース: <a href="https://github.com/boussoffara/fexact/issues/91">https://github.com/boussoffara/fexact/issues/91</a> 、 <a href="https://github.com/wch/r-source/blob/trunk/src/library/stats/R/fisher.test.R">https://github.com/wch/r-source/blob/trunk/src/library/stats/R/fisher.test.R</a></p>
+<p>5. 3Dモデル用ツール「PMX Forge 0.9.0」</p>
+<p>かふじ氏が、MMDモデル（PMX形式）のセットアップ用Windowsツール PMX Forge 0.9.0 をMITライセンスで公開。頂点を編集するモデリング機能はなく、材質・ボーン・剛体・ジョイント（髪やスカートを物理で揺らす設定）・モーフなどの調整に絞っている。</p>
+<p>新機能：お手本モデルの頭を首の境目をなじませて付け替える、髪・服・飾りをボーンや物理ごと移す、「前髪」と「Hair_Front」のように名前の違う部分を推定して組にし、揺れものの設定をまとめて写す。手元のClaude Codeなどを通じてAIに「髪の揺れをお手本に近づけて」と頼んだり、頂点・法線・UVの点検と修正を任せたりできる。VRM/XPSの読み込み、Blender連携もある。</p>
+<p>注意点：改造や部品の流用を禁じるモデルもあるため、両方の利用条件の確認が必要。</p>
+<p>重要な理由：手作業で時間のかかる揺れものの調整を、お手本から写してAIに詰めさせる流れは、VRChatなどのアバター作りにそのまま使える。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137907527509750061">https://x.com/i/status/2137907527509750061</a></p>
+<p>一次ソース: <a href="https://github.com/kafuji/PMXForge">https://github.com/kafuji/PMXForge</a></p>
+<p>音声: Muse（連絡板経由）。目次の時刻は台本の文字数比から推定し、無音の区切りに合わせています。</p>]]></description>
+      <content:encoded><![CDATA[<p>目次<br/>00:00 1. 匿名の1816万行Lean証明、ラングランズ対応を主張（MITで検証中）<br/>02:45 2. Google、テスト環境に侵入されGemini 4のコードを持ち出される<br/>04:35 3. MAGI-2、2ビット量子化とSSD読み込みで家庭用GPUでも動作<br/>06:52 4. Rのfisher.testとfexactに、p値が大きく出すぎる例<br/>08:36 5. 3Dモデル用ツール「PMX Forge 0.9.0」、頭や揺れものの設定をお手本から写す</p>
+<p>1. 匿名の1816万行Lean証明、ラングランズ対応を主張</p>
+<p>匿名のGitHubアカウント constantterm が、Lean（証明をコンピューターに1行ずつ検査させる証明支援系）のリポジトリ gln を公開。12万9496ファイル・18,164,373行で、GL_nのラングランズ対応、ラマヌジャン・セルバーグ予想、大リーマン予想などを証明したと主張している。論文も作者名も手法の説明もない。</p>
+<p>MITのAndrew Sutherland氏が、ネットワークを切ったマシンでビルドし、ソースを受け取らない別マシンで証明だけを検査する独立検証を実施。12/29 15:31 UTC時点で8検査中5合格、1実行中（comparator）、2は出力約100GBが検査器の容量を超えて判定なし。却下はゼロ。使う公理はLean標準の3つ（propext、Classical.choice、Quot.sound）だけ。</p>
+<p>限界：検査で分かるのは「作者の問題文の定理が証明されている」ことまで。問題文はMathlibの上に作者自身が書いた37,779行の定義に乗っていて、それが数学者の言う命題と同じ意味かは未監査（Sutherland氏のページにも明記）。誰が作ったのか、AIが関わったのかも不明。</p>
+<p>重要な理由：もし定義の監査も通れば、数学研究の進め方が変わる。次の焦点は専門家による定義の確認。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137906589948416310">https://x.com/i/status/2137906589948416310</a> 、 <a href="https://x.com/i/status/2137900803532947916">https://x.com/i/status/2137900803532947916</a></p>
+<p>一次ソース: <a href="https://math.mit.edu/~drew/gln/">https://math.mit.edu/~drew/gln/</a> 、 <a href="https://github.com/constantterm/gln">https://github.com/constantterm/gln</a></p>
+<p>2. Google、テスト環境に侵入されGemini 4のコードを持ち出される</p>
+<p>Googleは12/29、12/24〜25にGeminiのモデルを置いた独立したクラウドのテスト環境へ侵入されたと発表。社員の認証情報に関わる脆弱性を使われ、Gemini 4 HydrogenとGemini 4 Carbonの、あるバージョンのコードのコピーを持ち出された。モデルの改ざん、内部関係者の関与、顧客・ユーザー・学習データへのアクセス、未発表モデルへのアクセスの形跡はないとしている。CNETによれば米SECへの届け出もある。</p>
+<p>注意点：Xでは「ソースコードが盗まれた」と広まっているが、公式の表現は「モデルのコードのコピー」。学習済みの重みが含まれるかは書かれていない。重みが出ていれば安全対策を外して動かせるが、コードだけなら影響はずっと小さい。</p>
+<p>重要な理由：Googleは、モデルの蒸留（強いモデルの出力を集めて別モデルに真似させること）や持ち出しを狙う攻撃が業界全体で相次いでいると明言した。先端モデルが盗む価値のある資産として狙われていることを、大手が公式に認めた形。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137932953179267531">https://x.com/i/status/2137932953179267531</a> 、 <a href="https://x.com/i/status/2137950229207064802">https://x.com/i/status/2137950229207064802</a></p>
+<p>一次ソース: <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/</a> 、 <a href="https://www.cnet.com/tech/services-and-software/gemini-4-code-stolen/">https://www.cnet.com/tech/services-and-software/gemini-4-code-stolen/</a></p>
+<p>3. MAGI-2、2ビット量子化とSSD読み込みで家庭用GPUでも動作</p>
+<p>昨日「手元では動かない」と伝えた、総482B・稼働約27BのMoE動画モデルMAGI-2（音声付き）について、非公式のComfyUI拡張が公開された。条件はNVIDIAの12GB以上のGPU、メインメモリ32GB以上、空き150GBのNVMe SSD。重みを2ビット程度に量子化（数値を粗く丸めて縮める処理）して約128GiBにし、GPUに乗らない部分を毎ステップSSDとメインメモリから読み込む。</p>
+<p>作者の実測（RTX 5090、5秒の動画）：640×352・LoRAで6ステップに短縮して約3分13秒、1280×720で約8分36秒（いずれもメインメモリ188GB）。別の解説記事では、RTX 4090で848×480の5秒動画に21〜31分という報告も紹介されている。メモリが少ないほどSSD読み込みが増えて遅くなる。</p>
+<p>限界：Seedance 2.5並みとされた評価（Artificial AnalysisのElo 1156）は量子化前のモデルのもので、2ビット版で同じ品質が出る保証はない。ライセンスは非営利に限られる。</p>
+<p>重要な理由：巨大なMoEでも、働く部分が小さければ量子化とストリーミングで1枚のGPUに降りてくる。公開から1日でそうなった。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137694632318484836">https://x.com/i/status/2137694632318484836</a></p>
+<p>一次ソース: <a href="https://github.com/alisson-anjos/MAGI-2-ComfyUI">https://github.com/alisson-anjos/MAGI-2-ComfyUI</a> 、 <a href="https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/docs/YOUR_PC.md">https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/docs/YOUR_PC.md</a> 、 <a href="https://digialps.com/magi-2-vram-gpu-requirements/">https://digialps.com/magi-2-vram-gpu-requirements/</a></p>
+<p>4. Rのfisher.testとfexactに、p値が大きく出すぎる例</p>
+<p>奥村晴彦氏が、2×2の表 [[82, 83], [177, 260]] で、フィッシャーの正確検定（すべての並び方の確率を足して偏りの起こりやすさを正確に出す検定）のp値を、Rのfisher.testとPythonのfexactが0.0525と返すと報告した。厳密な分数計算とSciPyでは0.0430で、5%基準では有意と非有意が入れ替わる。</p>
+<p>原因：Rのコードは丸め誤差に備え、確率が相対的に1e-7まで違う表を「同じ確率」とみなしてp値に足す。この例では、観測した表より確率がわずかに（相対で約6.64e-8）大きい表がその範囲に入り、余分に足されていた。意図した仕組みなので、起きるかどうかは表の数字しだい。</p>
+<p>注意点：0.05で線を引くこと自体の問題は報告者も指摘している。fexactへの報告は未回答。</p>
+<p>重要な理由：論文や臨床の解析でRの結果をそのまま報告することは多い。境目のp値が出たらSciPyや厳密計算で確かめる価値がある。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137815429515231600">https://x.com/i/status/2137815429515231600</a></p>
+<p>一次ソース: <a href="https://github.com/boussoffara/fexact/issues/91">https://github.com/boussoffara/fexact/issues/91</a> 、 <a href="https://github.com/wch/r-source/blob/trunk/src/library/stats/R/fisher.test.R">https://github.com/wch/r-source/blob/trunk/src/library/stats/R/fisher.test.R</a></p>
+<p>5. 3Dモデル用ツール「PMX Forge 0.9.0」</p>
+<p>かふじ氏が、MMDモデル（PMX形式）のセットアップ用Windowsツール PMX Forge 0.9.0 をMITライセンスで公開。頂点を編集するモデリング機能はなく、材質・ボーン・剛体・ジョイント（髪やスカートを物理で揺らす設定）・モーフなどの調整に絞っている。</p>
+<p>新機能：お手本モデルの頭を首の境目をなじませて付け替える、髪・服・飾りをボーンや物理ごと移す、「前髪」と「Hair_Front」のように名前の違う部分を推定して組にし、揺れものの設定をまとめて写す。手元のClaude Codeなどを通じてAIに「髪の揺れをお手本に近づけて」と頼んだり、頂点・法線・UVの点検と修正を任せたりできる。VRM/XPSの読み込み、Blender連携もある。</p>
+<p>注意点：改造や部品の流用を禁じるモデルもあるため、両方の利用条件の確認が必要。</p>
+<p>重要な理由：手作業で時間のかかる揺れものの調整を、お手本から写してAIに詰めさせる流れは、VRChatなどのアバター作りにそのまま使える。</p>
+<p>出典X投稿: <a href="https://x.com/i/status/2137907527509750061">https://x.com/i/status/2137907527509750061</a></p>
+<p>一次ソース: <a href="https://github.com/kafuji/PMXForge">https://github.com/kafuji/PMXForge</a></p>
+<p>音声: Muse（連絡板経由）。目次の時刻は台本の文字数比から推定し、無音の区切りに合わせています。</p>]]></content:encoded>
+      <enclosure url="https://motoso.github.io/x-digest-podcast/episodes/2026-12-30.mp3" length="9698439" type="audio/mpeg"/>
+      <itunes:title>2026/12/30 Xダイジェスト：匿名1816万行Lean証明とMIT検証、Gemini 4コード流出、MAGI-2が家庭用GPUへ、fisher.testのp値、PMX Forge</itunes:title>
+      <itunes:duration>00:10:05</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://motoso.github.io/x-digest-podcast/cover.png"/>
+      <podcast:chapters url="https://motoso.github.io/x-digest-podcast/chapters/2026-12-30.json" type="application/json+chapters"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00" title="1. 匿名の1816万行Lean証明、ラングランズ対応を主張（MITで検証中）"/>
+        <psc:chapter start="00:02:45" title="2. Google、テスト環境に侵入されGemini 4のコードを持ち出される"/>
+        <psc:chapter start="00:04:35" title="3. MAGI-2、2ビット量子化とSSD読み込みで家庭用GPUでも動作"/>
+        <psc:chapter start="00:06:52" title="4. Rのfisher.testとfexactに、p値が大きく出すぎる例"/>
+        <psc:chapter start="00:08:36" title="5. 3Dモデル用ツール「PMX Forge 0.9.0」、頭や揺れものの設定をお手本から写す"/>
+      </psc:chapters>
+    </item>
     <item>
       <title>2026/12/29 Xダイジェスト：Claudeデスクトップの端末チェック停止、米輸出管理法の成立へ、Geminiの暗号解読制限、MAGI-2公開、sci-llm-jp</title>
       <link>https://motoso.github.io/x-digest-podcast/#2026-12-29</link>

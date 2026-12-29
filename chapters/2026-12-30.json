@@ -1,0 +1,25 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "1. 匿名の1816万行Lean証明、ラングランズ対応を主張（MITで検証中）"
+    },
+    {
+      "startTime": 165,
+      "title": "2. Google、テスト環境に侵入されGemini 4のコードを持ち出される"
+    },
+    {
+      "startTime": 275,
+      "title": "3. MAGI-2、2ビット量子化とSSD読み込みで家庭用GPUでも動作"
+    },
+    {
+      "startTime": 412,
+      "title": "4. Rのfisher.testとfexactに、p値が大きく出すぎる例"
+    },
+    {
+      "startTime": 516,
+      "title": "5. 3Dモデル用ツール「PMX Forge 0.9.0」、頭や揺れものの設定をお手本から写す"
+    }
+  ]
+}
