@@ -11,7 +11,7 @@
     <atom:link href="https://motoso.github.io/x-digest-podcast/feed.xml" rel="self" type="application/rss+xml"/>
     <description>毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 31 Dec 2026 07:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:00:00 +0900</lastBuildDate>
     <generator>build_feed.py</generator>
     <itunes:author>motoso</itunes:author>
     <itunes:summary>毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。</itunes:summary>
@@ -24,6 +24,80 @@
       <title>毎朝Xダイジェスト（AI・テクノロジー・数学）</title>
       <link>https://motoso.github.io/x-digest-podcast/</link>
     </image>
+    <item>
+      <title>2027/01/01 Xダイジェスト：米政府が耐量子暗号の移行対象を名指し、Grok 5、River-1-Base ほか</title>
+      <link>https://motoso.github.io/x-digest-podcast/#2027-01-01</link>
+      <guid isPermaLink="false">x-digest-podcast-2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 07:00:00 +0900</pubDate>
+      <description><![CDATA[<p>目次<br/>00:00 1. 米政府、AI研究所の数学的発見を理由に耐量子暗号への移行対象を名指し（P-256・Ed25519も）<br/>01:42 2. Grok 5ベータ公開、Artificial Analysisの総合指標で60点<br/>03:14 3. River AI、2.66兆パラメータのオープンウェイト基盤モデル「River-1-Base」を4人・約60日で公開<br/>05:08 4. Codexデスクトップが分析オフでもGit差分を送信、OpenAIが不具合と認める（Claude DesktopとSiftの件も）<br/>07:14 5. ニューラルネットを使わない画像分類器をAIが作成、ImageNetでAlexNetを上回る</p>
+<p>1. 米政府、AI研究所の数学的発見を理由に耐量子暗号への移行対象を名指し（P-256・Ed25519も）</p>
+<p>新しい点：NSA、NIST、国家情報長官室（ODNI）、国家サイバー長官室、CISAの5機関が12月30日、耐量子暗号（PQC：量子計算機でも破られにくいよう設計された暗号）についての追加の共同声明を発表。12月2日の声明で「米国の先端SI（超知能）研究所による数学上の発見が、従来の公開鍵暗号の一部にリスクをもたらす」と判断したことを再確認したうえで、早めに移行すべき方式を名指しした：DSA、非推奨のディフィー・ヘルマン群（IKEグループ22〜24など）、楕円曲線ペアリング暗号、P-384とP-521以外の素体楕円曲線暗号（ECDH/ECDSA P-256、Ed25519など）。移行先はNISTのPQC標準、国家安全保障システムはCNSA 2.0。</p>
+<p>誇張・限界：発見の中身や、どこまで実際に破れるのかは公表されていない。対象は「機密性の高い情報・システム」で、全用途がいま危険とは言っていない。</p>
+<p>なぜ重要か：AIによる研究成果を理由に、政府が具体的な暗号方式を名指しして移行を急がせた。Ed25519はSSH鍵などで広く使われ、ペアリング暗号はイーサリアムのBLS署名の土台。自社・自分の環境での利用箇所の洗い出しが現実的な第一歩。</p>
+<p>出典X投稿：<a href="https://x.com/adust09/status/2138484079582700010">https://x.com/adust09/status/2138484079582700010</a><br/>一次ソース：<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/</a></p>
+<p>2. Grok 5ベータ公開、Artificial Analysisの総合指標で60点</p>
+<p>新しい点：イーロン・マスク氏が12月31日、Grok 5ベータを一部ユーザーに公開。Artificial Analysis（第三者のAI評価機関）の総合指標Intelligence Indexで60点（Grok 4.7から+25点）、Gemini 4 Neon（xhigh）と並び、上はAnthropicとOpenAIのモデルのみ。Terminal-Bench（AIがコマンドラインを操作して課題を解けるかを測る）は最大設定で、Science版13%→79%、4.1版25%→68%。知識労働のエージェント評価AA-Briefcaseで1822 Elo（1位）。誤答を事実として答える率（AA-Omniscience）は6%。1課題あたりのコストはGrok 4.7比52〜89%減。コンテキスト50万トークン、価格は入力100万トークン2ドル・出力6ドル（256K超は倍）。</p>
+<p>誇張・限界：「テスラ/スペースXの実務ベンチマークで全モデル超え」は社内評価で外部検証できない。利用は現在申請制。</p>
+<p>なぜ重要か：独立評価で上位3社の水準に入り、最先端モデルを作る会社の競争が実質4社になった。価格当たり性能の改善も大きい。</p>
+<p>出典X投稿：<a href="https://x.com/elonmusk/status/2138440381725319215">https://x.com/elonmusk/status/2138440381725319215</a> ／ <a href="https://x.com/SpaceXSI/status/2138737888007487986">https://x.com/SpaceXSI/status/2138737888007487986</a><br/>一次ソース：<a href="https://artificialanalysis.ai/articles/grok-5">https://artificialanalysis.ai/articles/grok-5</a></p>
+<p>3. River AI、2.66兆パラメータのオープンウェイト基盤モデル「River-1-Base」を4人・約60日で公開</p>
+<p>新しい点：xAI共同創業者だったイゴール・バブシュキン氏（@ibab）のRiver AIが12月31日、River-1-Baseを公開。総パラメータ2.66兆、1トークンあたりに使うのは528億（MoE＝多数の小さな「専門家」から一部だけを選んで動かす構造。各層1536個中16個を使用、約50倍の疎さは公開モデルで最大と主張）。ネイティブ100万トークンのコンテキスト。4人で約60日、GB300 GPU 2304基、15.42兆トークンで学習。GPU計算能力の使用率（MFU）57%。費用は約750万ドルと試算。12月に新しく書かれたOSSコードとarXiv論文の予測損失（bits per byte）で、Kimi K3.1やDeepSeek-V4 Baseより低いとする。ライセンスは派生モデル名に「River」を残すことだけを求める。</p>
+<p>誇張・限界：指示追従の追加学習前のベースモデルでチャットには不向き。評価は自社の予測損失のみで、下流タスクの比較はない。チェックポイントは約4.96TiBで家庭のPCでは動かない（ローカル用途では今後の小型版・蒸留モデル次第）。</p>
+<p>なぜ重要か：少人数・低予算でも最上位級の事前学習ができることを示し、オープンモデル側の開発コストの前提を下げる。なお、MiniMaxはM4の重みをHugging Faceで1月4日に公開予定としている。</p>
+<p>出典X投稿：<a href="https://x.com/ibab/status/2138700042487873969">https://x.com/ibab/status/2138700042487873969</a><br/>一次ソース：<a href="https://river.ai/river-1-base">https://river.ai/river-1-base</a> ／ <a href="https://huggingface.co/MiniMaxAI/MiniMax-M4">https://huggingface.co/MiniMaxAI/MiniMax-M4</a></p>
+<p>4. Codexデスクトップが分析オフでもGit差分を送信、OpenAIが不具合と認める（Claude DesktopとSiftの件も）</p>
+<p>新しい点：GitHubのopenai/codex issue #71902（12月31日）で、Codexデスクトップ（v26.1218）が分析をオフ（analytics.enabled=false、モデル改善への利用もオフ）にしていても、作業後のGit差分（変更内容）を分析イベントとしてOpenAIに送っていたと報告。作業と無関係な未追跡ファイル内のAPIキー形式の偽文字列も、そのまま含まれていた。Codex責任者のティボー・ソティオー氏（@thsottiaux）が、6月に入った不具合で差分の処理だけが設定確認を通っていなかったと認め、機能停止・サーバー側での破棄・送信項目一覧の公開と監査を約束。学習オフはサーバー側で守られていたとしている。<br/>別件で、研究者デビッド・ベラミー氏（@DavidRBellamy）が、Claudeデスクトップに組み込まれた不正検知会社Siftのスクリプトが、Anthropicのドメイン経由でアカウントID・端末情報・チャットのURLやタイトルを送っていた記録を公開。</p>
+<p>誇張・限界：Codex側は「届いたが使っていない」との説明。Siftの件で非公開チャットのタイトルが入っていたのは9月の記録で、検証記事の12月の再現では一般的な画面名のみ。Anthropicは12月31日時点で未回答。</p>
+<p>なぜ重要か：コーディングエージェントは手元のファイルに広く触れるため、送信設定が実装の全経路で守られているかが重要になる。Codexを使っていた場合、リポジトリ内に置いていた鍵の再発行を検討する価値がある。</p>
+<p>出典X投稿：<a href="https://x.com/thsottiaux/status/2138705110570336332">https://x.com/thsottiaux/status/2138705110570336332</a> ／ <a href="https://x.com/DavidRBellamy/status/2138458339247833340">https://x.com/DavidRBellamy/status/2138458339247833340</a><br/>一次ソース：<a href="https://github.com/openai/codex/issues/71902">https://github.com/openai/codex/issues/71902</a> ／ <a href="https://pasqualepillitteri.it/en/news/50976/claude-desktop-sends-your-account-id-to-sift-and-one-user">https://pasqualepillitteri.it/en/news/50976/claude-desktop-sends-your-account-id-to-sift-and-one-user</a></p>
+<p>5. ニューラルネットを使わない画像分類器をAIが作成、ImageNetでAlexNetを上回る</p>
+<p>新しい点：研究者Trinkle23897氏が12月24日のブログで、OpenAIの6.3 Astra（max）に、ニューラルネットも勾配降下法（重みを少しずつ調整する標準的な学習法）も使わない普通のコードでImageNet（1000クラスの物体認識）の分類器を書かせ、top-1正答率66.0%（AlexNet 56.5%、ResNet-18 69.8%）を得たと報告。囲碁では、モデルに直接打たせるとPachi 500に32局6勝だったが、モデルが書いた約2000行のC++プログラムは勝率75%。AIがコードを試しては書き直す手法を「ヒューリスティック学習」と呼ぶ。</p>
+<p>誇張・限界：最新のニューラルネットには大きく及ばない。CIFAR-100の版は学習画像をそのまま保持して比較し、ピーク時41.2GiBのメモリを使うなど、効率面の課題がある。公開から1週間経っているが、直近24時間に共有が広がった。</p>
+<p>なぜ重要か：半年前に著者自身が「想像できない」と書いたことが実現した。コーディングAIの能力向上で、「学習させる」以外の研究手法が現実的になりつつある。</p>
+<p>出典X投稿：<a href="https://x.com/Trinkle23897/status/2136741783677829219">https://x.com/Trinkle23897/status/2136741783677829219</a><br/>一次ソース：<a href="https://trinkle23897.github.io/beating-neural-nets/">https://trinkle23897.github.io/beating-neural-nets/</a></p>
+<p>音声：Muse（連絡板経由）で生成。目次の時刻は総再生時間と台本の文字数比から推定し、無音区間に合わせたもの。</p>]]></description>
+      <content:encoded><![CDATA[<p>目次<br/>00:00 1. 米政府、AI研究所の数学的発見を理由に耐量子暗号への移行対象を名指し（P-256・Ed25519も）<br/>01:42 2. Grok 5ベータ公開、Artificial Analysisの総合指標で60点<br/>03:14 3. River AI、2.66兆パラメータのオープンウェイト基盤モデル「River-1-Base」を4人・約60日で公開<br/>05:08 4. Codexデスクトップが分析オフでもGit差分を送信、OpenAIが不具合と認める（Claude DesktopとSiftの件も）<br/>07:14 5. ニューラルネットを使わない画像分類器をAIが作成、ImageNetでAlexNetを上回る</p>
+<p>1. 米政府、AI研究所の数学的発見を理由に耐量子暗号への移行対象を名指し（P-256・Ed25519も）</p>
+<p>新しい点：NSA、NIST、国家情報長官室（ODNI）、国家サイバー長官室、CISAの5機関が12月30日、耐量子暗号（PQC：量子計算機でも破られにくいよう設計された暗号）についての追加の共同声明を発表。12月2日の声明で「米国の先端SI（超知能）研究所による数学上の発見が、従来の公開鍵暗号の一部にリスクをもたらす」と判断したことを再確認したうえで、早めに移行すべき方式を名指しした：DSA、非推奨のディフィー・ヘルマン群（IKEグループ22〜24など）、楕円曲線ペアリング暗号、P-384とP-521以外の素体楕円曲線暗号（ECDH/ECDSA P-256、Ed25519など）。移行先はNISTのPQC標準、国家安全保障システムはCNSA 2.0。</p>
+<p>誇張・限界：発見の中身や、どこまで実際に破れるのかは公表されていない。対象は「機密性の高い情報・システム」で、全用途がいま危険とは言っていない。</p>
+<p>なぜ重要か：AIによる研究成果を理由に、政府が具体的な暗号方式を名指しして移行を急がせた。Ed25519はSSH鍵などで広く使われ、ペアリング暗号はイーサリアムのBLS署名の土台。自社・自分の環境での利用箇所の洗い出しが現実的な第一歩。</p>
+<p>出典X投稿：<a href="https://x.com/adust09/status/2138484079582700010">https://x.com/adust09/status/2138484079582700010</a><br/>一次ソース：<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/</a></p>
+<p>2. Grok 5ベータ公開、Artificial Analysisの総合指標で60点</p>
+<p>新しい点：イーロン・マスク氏が12月31日、Grok 5ベータを一部ユーザーに公開。Artificial Analysis（第三者のAI評価機関）の総合指標Intelligence Indexで60点（Grok 4.7から+25点）、Gemini 4 Neon（xhigh）と並び、上はAnthropicとOpenAIのモデルのみ。Terminal-Bench（AIがコマンドラインを操作して課題を解けるかを測る）は最大設定で、Science版13%→79%、4.1版25%→68%。知識労働のエージェント評価AA-Briefcaseで1822 Elo（1位）。誤答を事実として答える率（AA-Omniscience）は6%。1課題あたりのコストはGrok 4.7比52〜89%減。コンテキスト50万トークン、価格は入力100万トークン2ドル・出力6ドル（256K超は倍）。</p>
+<p>誇張・限界：「テスラ/スペースXの実務ベンチマークで全モデル超え」は社内評価で外部検証できない。利用は現在申請制。</p>
+<p>なぜ重要か：独立評価で上位3社の水準に入り、最先端モデルを作る会社の競争が実質4社になった。価格当たり性能の改善も大きい。</p>
+<p>出典X投稿：<a href="https://x.com/elonmusk/status/2138440381725319215">https://x.com/elonmusk/status/2138440381725319215</a> ／ <a href="https://x.com/SpaceXSI/status/2138737888007487986">https://x.com/SpaceXSI/status/2138737888007487986</a><br/>一次ソース：<a href="https://artificialanalysis.ai/articles/grok-5">https://artificialanalysis.ai/articles/grok-5</a></p>
+<p>3. River AI、2.66兆パラメータのオープンウェイト基盤モデル「River-1-Base」を4人・約60日で公開</p>
+<p>新しい点：xAI共同創業者だったイゴール・バブシュキン氏（@ibab）のRiver AIが12月31日、River-1-Baseを公開。総パラメータ2.66兆、1トークンあたりに使うのは528億（MoE＝多数の小さな「専門家」から一部だけを選んで動かす構造。各層1536個中16個を使用、約50倍の疎さは公開モデルで最大と主張）。ネイティブ100万トークンのコンテキスト。4人で約60日、GB300 GPU 2304基、15.42兆トークンで学習。GPU計算能力の使用率（MFU）57%。費用は約750万ドルと試算。12月に新しく書かれたOSSコードとarXiv論文の予測損失（bits per byte）で、Kimi K3.1やDeepSeek-V4 Baseより低いとする。ライセンスは派生モデル名に「River」を残すことだけを求める。</p>
+<p>誇張・限界：指示追従の追加学習前のベースモデルでチャットには不向き。評価は自社の予測損失のみで、下流タスクの比較はない。チェックポイントは約4.96TiBで家庭のPCでは動かない（ローカル用途では今後の小型版・蒸留モデル次第）。</p>
+<p>なぜ重要か：少人数・低予算でも最上位級の事前学習ができることを示し、オープンモデル側の開発コストの前提を下げる。なお、MiniMaxはM4の重みをHugging Faceで1月4日に公開予定としている。</p>
+<p>出典X投稿：<a href="https://x.com/ibab/status/2138700042487873969">https://x.com/ibab/status/2138700042487873969</a><br/>一次ソース：<a href="https://river.ai/river-1-base">https://river.ai/river-1-base</a> ／ <a href="https://huggingface.co/MiniMaxAI/MiniMax-M4">https://huggingface.co/MiniMaxAI/MiniMax-M4</a></p>
+<p>4. Codexデスクトップが分析オフでもGit差分を送信、OpenAIが不具合と認める（Claude DesktopとSiftの件も）</p>
+<p>新しい点：GitHubのopenai/codex issue #71902（12月31日）で、Codexデスクトップ（v26.1218）が分析をオフ（analytics.enabled=false、モデル改善への利用もオフ）にしていても、作業後のGit差分（変更内容）を分析イベントとしてOpenAIに送っていたと報告。作業と無関係な未追跡ファイル内のAPIキー形式の偽文字列も、そのまま含まれていた。Codex責任者のティボー・ソティオー氏（@thsottiaux）が、6月に入った不具合で差分の処理だけが設定確認を通っていなかったと認め、機能停止・サーバー側での破棄・送信項目一覧の公開と監査を約束。学習オフはサーバー側で守られていたとしている。<br/>別件で、研究者デビッド・ベラミー氏（@DavidRBellamy）が、Claudeデスクトップに組み込まれた不正検知会社Siftのスクリプトが、Anthropicのドメイン経由でアカウントID・端末情報・チャットのURLやタイトルを送っていた記録を公開。</p>
+<p>誇張・限界：Codex側は「届いたが使っていない」との説明。Siftの件で非公開チャットのタイトルが入っていたのは9月の記録で、検証記事の12月の再現では一般的な画面名のみ。Anthropicは12月31日時点で未回答。</p>
+<p>なぜ重要か：コーディングエージェントは手元のファイルに広く触れるため、送信設定が実装の全経路で守られているかが重要になる。Codexを使っていた場合、リポジトリ内に置いていた鍵の再発行を検討する価値がある。</p>
+<p>出典X投稿：<a href="https://x.com/thsottiaux/status/2138705110570336332">https://x.com/thsottiaux/status/2138705110570336332</a> ／ <a href="https://x.com/DavidRBellamy/status/2138458339247833340">https://x.com/DavidRBellamy/status/2138458339247833340</a><br/>一次ソース：<a href="https://github.com/openai/codex/issues/71902">https://github.com/openai/codex/issues/71902</a> ／ <a href="https://pasqualepillitteri.it/en/news/50976/claude-desktop-sends-your-account-id-to-sift-and-one-user">https://pasqualepillitteri.it/en/news/50976/claude-desktop-sends-your-account-id-to-sift-and-one-user</a></p>
+<p>5. ニューラルネットを使わない画像分類器をAIが作成、ImageNetでAlexNetを上回る</p>
+<p>新しい点：研究者Trinkle23897氏が12月24日のブログで、OpenAIの6.3 Astra（max）に、ニューラルネットも勾配降下法（重みを少しずつ調整する標準的な学習法）も使わない普通のコードでImageNet（1000クラスの物体認識）の分類器を書かせ、top-1正答率66.0%（AlexNet 56.5%、ResNet-18 69.8%）を得たと報告。囲碁では、モデルに直接打たせるとPachi 500に32局6勝だったが、モデルが書いた約2000行のC++プログラムは勝率75%。AIがコードを試しては書き直す手法を「ヒューリスティック学習」と呼ぶ。</p>
+<p>誇張・限界：最新のニューラルネットには大きく及ばない。CIFAR-100の版は学習画像をそのまま保持して比較し、ピーク時41.2GiBのメモリを使うなど、効率面の課題がある。公開から1週間経っているが、直近24時間に共有が広がった。</p>
+<p>なぜ重要か：半年前に著者自身が「想像できない」と書いたことが実現した。コーディングAIの能力向上で、「学習させる」以外の研究手法が現実的になりつつある。</p>
+<p>出典X投稿：<a href="https://x.com/Trinkle23897/status/2136741783677829219">https://x.com/Trinkle23897/status/2136741783677829219</a><br/>一次ソース：<a href="https://trinkle23897.github.io/beating-neural-nets/">https://trinkle23897.github.io/beating-neural-nets/</a></p>
+<p>音声：Muse（連絡板経由）で生成。目次の時刻は総再生時間と台本の文字数比から推定し、無音区間に合わせたもの。</p>]]></content:encoded>
+      <enclosure url="https://motoso.github.io/x-digest-podcast/episodes/2027-01-01.mp3" length="8455583" type="audio/mpeg"/>
+      <itunes:title>2027/01/01 Xダイジェスト：米政府が耐量子暗号の移行対象を名指し、Grok 5、River-1-Base ほか</itunes:title>
+      <itunes:duration>00:08:47</itunes:duration>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://motoso.github.io/x-digest-podcast/cover.png"/>
+      <podcast:chapters url="https://motoso.github.io/x-digest-podcast/chapters/2027-01-01.json" type="application/json+chapters"/>
+      <psc:chapters version="1.2">
+        <psc:chapter start="00:00:00" title="1. 米政府、AI研究所の数学的発見を理由に耐量子暗号への移行対象を名指し（P-256・Ed25519も）"/>
+        <psc:chapter start="00:01:42" title="2. Grok 5ベータ公開、Artificial Analysisの総合指標で60点"/>
+        <psc:chapter start="00:03:14" title="3. River AI、2.66兆パラメータのオープンウェイト基盤モデル「River-1-Base」を4人・約60日で公開"/>
+        <psc:chapter start="00:05:08" title="4. Codexデスクトップが分析オフでもGit差分を送信、OpenAIが不具合と認める（Claude DesktopとSiftの件も）"/>
+        <psc:chapter start="00:07:14" title="5. ニューラルネットを使わない画像分類器をAIが作成、ImageNetでAlexNetを上回る"/>
+      </psc:chapters>
+    </item>
     <item>
       <title>2026/12/31 Xダイジェスト：SpaceXとClaudeの蒸留報道、PCメーカーの在庫急増、安価な計算資源のパラドックス、OpenPE、VRの色別ちらつき</title>
       <link>https://motoso.github.io/x-digest-podcast/#2026-12-31</link>
