@@ -57,12 +57,62 @@
     <p style="margin-bottom:0"><a class="btn" href="feed.xml">feed.xml を開く</a></p>
   </section>
 
-  <h2 style="margin:28px 4px 14px">エピソード一覧（16件）</h2>
+  <h2 style="margin:28px 4px 14px">エピソード一覧（17件）</h2>
+    <article class="episode" id="2027-01-02">
+      <div class="meta">2027/01/02 ・ 00:10:28 ・ 9.6 MB</div>
+      <h2>2027/01/02 Xダイジェスト：OpenAIが宇宙検閲仮説への反例を主張、中国AI法草案、MiniMax-H3の低VRAM実行、TRELLIS.3 ほか</h2>
+      <audio controls preload="metadata" src="episodes/2027-01-02.mp3"></audio>
+      <details open>
+        <summary>ショーノート</summary>
+        <div class="notes"><p>目次<br/>00:00 1. OpenAI、ペンローズの宇宙検閲仮説への反例を主張する論文を公開<br/>02:45 2. 中国、81条の人工知能法草案を初審議<br/>03:54 3. MiniMax-H3をVRAM約1.8GBから動かす「h3-ncnn-vulkan」<br/>05:58 4. Microsoft「TRELLIS.3」：部分だけ作り直せる統合3D生成モデル<br/>07:21 5. FlashSfM：写真から3DGSまで約1秒、AMD内蔵GPUへの移植も<br/>09:01 6. Anthropic、Siftへのチャットタイトル・位置情報送信を公式に認める（続報）</p>
+<p>1. OpenAI、ペンローズの宇宙検閲仮説への反例を主張する論文を公開<br/>新規性：OpenAIが12/31に公開リポジトリ openai/math へ「Vacuum Gravitational Collapse I: Failure of Weak and Strong Cosmic Censorship in Vacuum」（著者表記はOpenAI、社内の未公開モデル主導とされる）を追加。物質なし・重力波のみの4次元真空時空で、ブラックホールが形成されず、曲率が無限大に発散する領域からの光が全方向の遠方に届く初期データの「開集合」（少し揺らしても現象が残る）を構成したと主張。同じ初期データから共形的に異なる滑らかな延長が連続無限個あるとして、強い宇宙検閲（決定論）の破れも主張。完全に平坦な過去からの入射重力波で起こせるとする。</p>
+<p>注意点：査読前・専門家の独立検証はこれから。全6本の1本目で報道では732ページ。同日に同リポジトリへ55本（ナビエ・ストークス等の大問題含む）が追加されており、個別検証には時間がかかる。「アインシュタインを覆した」は誇張で、一般相対論の中での予測可能性の問題。ホーキングの「一般的には検閲は成り立つ」という賭けに対する“一般性”の扱いが議論の焦点になる。</p>
+<p>重要性：成り立てば、AIが数学に続き理論物理の未解決問題でも検証に値する候補を出し始めたことを示す。</p>
+<p>出典X: <a href="https://x.com/i/status/2138771677161066817">https://x.com/i/status/2138771677161066817</a></p>
+<p>出典X: <a href="https://x.com/i/status/2138766014485864878">https://x.com/i/status/2138766014485864878</a></p>
+<p>一次ソース: <a href="https://github.com/openai/math/tree/main/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026">https://github.com/openai/math/tree/main/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026</a></p>
+<p>一次ソース: <a href="https://www.alphaxiv.org/abs/2612.cosmic-censorship">https://www.alphaxiv.org/abs/2612.cosmic-censorship</a></p>
+<p>解説: <a href="https://officechai.com/ai/openai-model-proposes-a-counterexample-to-roger-penroses-57-year-old-cosmic-censorship-conjecture/">https://officechai.com/ai/openai-model-proposes-a-counterexample-to-roger-penroses-57-year-old-cosmic-censorship-conjecture/</a></p>
+<p>2. 中国、81条の人工知能法草案を初審議<br/>新規性：中国の全国人民代表大会常務委員会に、6章81条の人工知能法草案が12/28に第一読会として提出（新華社）。分野別・段階別（tiered and category-based）の規制、AIのライフサイクル全体での安全リスク対応制度、安全義務違反の法的責任を規定。X上の政策研究者の読み込みでは、フロンティアAIの安全規定は米国で検討中のものと近く、第21・22・80条でAIが経済に与える影響の国家統計体系を作る権限、エージェントの身元確認・相互運用の規定もあるという。</p>
+<p>注意点：第一読会段階で条文は今後変わり得る。条文の細部は英語報道と投稿者の解釈に依拠しており、原文での確認はしていない。</p>
+<p>重要性：「中国は規制しないので米国も規制できない」という前提が崩れ、米中の安全規制の協調余地が議論される材料になる。</p>
+<p>出典X: <a href="https://x.com/i/status/2138698652260429904">https://x.com/i/status/2138698652260429904</a></p>
+<p>一次ソース: <a href="http://english.scio.gov.cn/m/chinavoices/2026-12/29/content_118832102.html">http://english.scio.gov.cn/m/chinavoices/2026-12/29/content_118832102.html</a></p>
+<p>3. MiniMax-H3をVRAM約1.8GBから動かす「h3-ncnn-vulkan」<br/>新規性：ncnn開発者nihui氏が、MiniMax-H3（テキスト・キーフレーム・参照から動画＋ステレオ音声を生成）をncnn／Vulkanで動かす単体実行ファイルを公開。CUDA・PyTorch・Python・FFmpeg不要、Linux/macOS/Windows対応、LoRA対応。重みをディスクから必要分だけ読むウェイト・ストリーミングで、READMEの見積もりVRAMは640×352・約5秒で1,792MiB、1280×736・約5秒で4,608MiB、1920×1088・約5秒で9,344MiB（RAMは1.4〜3.2GB程度）。DiTはBF16（非量子化）。</p>
+<p>注意点：モデルファイルはT2VA構成で約128GB、全部で約206GB。832×480・124フレームで1ステップ約16.5秒（RX 9060 XT）／約40.4秒（RTX 3060）、標準50ステップなので1本十数分〜30分超。他実装（ComfyUI等）より速いが差は小さい。VRAMの数字は速度を犠牲にした下限の目安。</p>
+<p>重要性：制限の少ない動画＋音声生成を、VRAMの少ないGPUや非NVIDIA環境で手元完結できる。</p>
+<p>出典X: <a href="https://x.com/i/status/2138406275150958694">https://x.com/i/status/2138406275150958694</a></p>
+<p>一次ソース: <a href="https://github.com/nihui/h3-ncnn-vulkan">https://github.com/nihui/h3-ncnn-vulkan</a></p>
+<p>一次ソース: <a href="https://huggingface.co/nihui-szyl/h3-ncnn">https://huggingface.co/nihui-szyl/h3-ncnn</a></p>
+<p>4. Microsoft「TRELLIS.3」：部分だけ作り直せる統合3D生成モデル<br/>新規性：Microsoft Researchが統合3D生成モデルTRELLIS.3を公開。全体生成、表面の精緻化、選択領域だけの再生成（周囲の形状は保持）、パーツ分解、シーン拡張を1モデルで推論時に組み合わせられる。同一物体の参照画像最大8枚＋テキスト入力。3D VAEなしで最大2048³解像度の形状を直接生成。</p>
+<p>注意点：公開済みは形状生成の推論コードのみ（MIT）。重みは承認待ち、学習コードは未公開。Linux・BF16対応NVIDIA GPUが前提。「TRELLIS.2より好まれた」は論文内の人による選好比較。</p>
+<p>重要性：エージェントや制作者が3Dアセットを部分的に直しながら作れるため、VR・ゲーム向けモデル制作の反復が速くなる。</p>
+<p>出典X: <a href="https://x.com/i/status/2138982694604460298">https://x.com/i/status/2138982694604460298</a></p>
+<p>一次ソース: <a href="https://github.com/microsoft/TRELLIS.3">https://github.com/microsoft/TRELLIS.3</a></p>
+<p>一次ソース: <a href="https://arxiv.org/abs/2612.49085">https://arxiv.org/abs/2612.49085</a></p>
+<p>5. FlashSfM：写真から3DGSまで約1秒、AMD内蔵GPUへの移植も<br/>新規性：UBC／コロンビア大のFlashSfMは、SIFT特徴・マッチング・相対姿勢・バンドル調整までをCUDAで実装した学習要素なしのSfMで、InstantGSと同一プロセスで3Dガウシアン・スプラッティングまで学習。RTX 4090で13シーン平均、最速設定0.95秒（PSNR 26.87dB：元画像とのずれの小ささ）、fine設定1.81秒（27.41dB）。GLOMAP＋InstantGSは約349秒・26.86dB。日本の開発者 野生の男（@yasei_no_otoko）氏らがAMDへ移植し、約2,000ドルのミニPC（Ryzen AI Max+ 395／Radeon 8060S内蔵GPU）でMip-NeRF 360のカメラ推定2.056秒（HIP）、Flash4DGSをVulkanで543.94FPS（PSNR 34.13dB、論文値34.17dB）。</p>
+<p>注意点：上記は計測済みの温まった状態の値で、初回は遅い。AMD移植版の数値は開発者自身の測定。4090の方がなお速い。</p>
+<p>重要性：撮影直後に3D化して確認する作業が、CUDAのない手頃な機械でも現実的になる。</p>
+<p>出典X: <a href="https://x.com/yasei_no_otoko/status/2138956785713352976">https://x.com/yasei_no_otoko/status/2138956785713352976</a></p>
+<p>出典X: <a href="https://x.com/yasei_no_otoko/status/2138970352219017440">https://x.com/yasei_no_otoko/status/2138970352219017440</a></p>
+<p>一次ソース: <a href="https://github.com/Yasei-no-otoko/FlashSfM">https://github.com/Yasei-no-otoko/FlashSfM</a></p>
+<p>一次ソース: <a href="https://arxiv.org/abs/2612.45186">https://arxiv.org/abs/2612.45186</a></p>
+<p>一次ソース: <a href="https://github.com/Wildman-Inc/SceneHarbour-Flash4DGS-StrixHalo">https://github.com/Wildman-Inc/SceneHarbour-Flash4DGS-StrixHalo</a></p>
+<p>6. Anthropic、Siftへのチャットタイトル・位置情報送信を公式に認める（続報）<br/>新規性：Anthropicが、Claudeのウェブ／デスクトップアプリからチャット・プロジェクト・アーティファクトのタイトルを詐欺対策のSiftへ送っていたことを公式に認めた。対象は2024年6月〜2026年12月の全プラン。タイトルはプロンプトをそのまま引用する場合もある。モバイルアプリは位置情報許可があれば2025年9月〜2026年7月に位置情報を送った可能性。Siftと削除を進め、学習不使用の説明を受けたという。エンジニアリング責任者ラフル・パティル氏はプライバシー原則の公表、取引先と自社データ収集の監査、体制強化を表明。</p>
+<p>注意点：X上の「広告ブロッカー回避のためのCNAME偽装」などの指摘は公式に未確認。昨日の回で触れた件の続報。</p>
+<p>重要性：企業向けプランも含むため、機密業務でのAI利用では送信先開示と監査結果の確認が必要。</p>
+<p>出典X: <a href="https://x.com/i/status/2138823724597948788">https://x.com/i/status/2138823724597948788</a></p>
+<p>出典X: <a href="https://x.com/i/status/2138855677338542421">https://x.com/i/status/2138855677338542421</a></p>
+<p>一次ソース（報道）: <a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift">https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift</a></p>
+<p>音声：Muse（連絡板経由）で生成。目次の時刻は総再生時間と台本の文字数比から推定し、無音区間に合わせたもの。</p></div>
+      </details>
+      <a class="dl" href="episodes/2027-01-02.mp3" download>MP3をダウンロード</a>
+    </article>
     <article class="episode" id="2027-01-01">
       <div class="meta">2027/01/01 ・ 00:08:47 ・ 8.1 MB</div>
       <h2>2027/01/01 Xダイジェスト：米政府が耐量子暗号の移行対象を名指し、Grok 5、River-1-Base ほか</h2>
-      <audio controls preload="metadata" src="episodes/2027-01-01.mp3"></audio>
-      <details open>
+      <audio controls preload="none" src="episodes/2027-01-01.mp3"></audio>
+      <details >
         <summary>ショーノート</summary>
         <div class="notes"><p>目次<br/>00:00 1. 米政府、AI研究所の数学的発見を理由に耐量子暗号への移行対象を名指し（P-256・Ed25519も）<br/>01:42 2. Grok 5ベータ公開、Artificial Analysisの総合指標で60点<br/>03:14 3. River AI、2.66兆パラメータのオープンウェイト基盤モデル「River-1-Base」を4人・約60日で公開<br/>05:08 4. Codexデスクトップが分析オフでもGit差分を送信、OpenAIが不具合と認める（Claude DesktopとSiftの件も）<br/>07:14 5. ニューラルネットを使わない画像分類器をAIが作成、ImageNetでAlexNetを上回る</p>
 <p>1. 米政府、AI研究所の数学的発見を理由に耐量子暗号への移行対象を名指し（P-256・Ed25519も）</p>

@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "1. OpenAI、ペンローズの宇宙検閲仮説への反例を主張する論文を公開"
+    },
+    {
+      "startTime": 165,
+      "title": "2. 中国、81条の人工知能法草案を初審議"
+    },
+    {
+      "startTime": 234,
+      "title": "3. MiniMax-H3をVRAM約1.8GBから動かす「h3-ncnn-vulkan」"
+    },
+    {
+      "startTime": 358,
+      "title": "4. Microsoft「TRELLIS.3」：部分だけ作り直せる統合3D生成モデル"
+    },
+    {
+      "startTime": 441,
+      "title": "5. FlashSfM：写真から3DGSまで約1秒、AMD内蔵GPUへの移植も"
+    },
+    {
+      "startTime": 541,
+      "title": "6. Anthropic、Siftへのチャットタイトル・位置情報送信を公式に認める（続報）"
+    }
+  ]
+}
