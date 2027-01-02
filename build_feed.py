@@ -17,14 +17,21 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE_URL = "https://motoso.github.io/x-digest-podcast/"
 FEED_URL = BASE_URL + "feed.xml"
 COVER_URL = BASE_URL + "cover.png"
+# 再生数を数える OP3 の接頭辞（https://op3.dev/setup）。RSS の音声のURLにだけ付ける。空にすると元に戻る。
+OP3_PREFIX = "https://op3.dev/e/"
 JST = dt.timezone(dt.timedelta(hours=9))
 
 SHOW = {
-    "title": "毎朝Xダイジェスト（AI・テクノロジー・数学）",
-    "description": "毎朝、XのホームタイムラインとブックマークからAI・テクノロジー・数学まわりの重要トピックを5件以内に絞って、日本語のポッドキャストでお届けします。",
+    "title": "もとそのTL読んどいた（10分でわかる今日のAIニュース）",
+    "description": "もとそ（@motoso）のXのタイムラインとブックマークから、AI・テクノロジー・数学の大事な話題を選び、一次情報で裏を取って、毎朝10分前後で届けます。台本と音声はAIで作っています。",
     "author": "motoso",
     "language": "ja",
+    # Spotify が確認コードを送る宛先。RSS に載って誰でも読める。None の間は出さない。
+    "owner_email": "motosonomoto+podcast@gmail.com",
 }
+
+# AI で作っている事は、音声では言わず、番組と各回の説明に書く。
+AI_NOTE = "この回の台本と音声はAIで作っています。"
 
 URL_RE = re.compile(r"https?://[^\s<>\"'）)]+")
 
@@ -83,6 +90,11 @@ def episode_url(ep):
     return f"{BASE_URL}episodes/{ep['date']}.mp3"
 
 
+def feed_audio_url(ep):
+    url = episode_url(ep)
+    return OP3_PREFIX + url.removeprefix("https://") if OP3_PREFIX else url
+
+
 def chapters_url(ep):
     return f"{BASE_URL}chapters/{ep['date']}.json"
 
@@ -138,10 +150,25 @@ def apply_chapters(eps):
     return changed_bytes
 
 
+def owner_tag():
+    if not SHOW["owner_email"]:
+        return ""
+    return f"""
+    <itunes:owner>
+      <itunes:name>{escape(SHOW['author'])}</itunes:name>
+      <itunes:email>{escape(SHOW['owner_email'])}</itunes:email>
+    </itunes:owner>"""
+
+
+def episode_html(ep):
+    body = ep.get("description_html") or notes_to_html(ep.get("description", ""))
+    return f"{body}\n<p>{AI_NOTE}</p>"
+
+
 def build_feed(eps):
     items = []
     for ep in eps:
-        desc_html = ep.get("description_html") or notes_to_html(ep.get("description", ""))
+        desc_html = episode_html(ep)
         items.append(f"""    <item>
       <title>{escape(ep['title'])}</title>
       <link>{BASE_URL}#{escape(ep['date'])}</link>
@@ -149,7 +176,7 @@ def build_feed(eps):
       <pubDate>{rfc2822_jst(pub_datetime(ep))}</pubDate>
       <description>{cdata(desc_html)}</description>
       <content:encoded>{cdata(desc_html)}</content:encoded>
-      <enclosure url="{escape(episode_url(ep))}" length="{int(ep['bytes'])}" type="audio/mpeg"/>
+      <enclosure url="{escape(feed_audio_url(ep))}" length="{int(ep['bytes'])}" type="audio/mpeg"/>
       <itunes:title>{escape(ep['title'])}</itunes:title>
       <itunes:duration>{hms(ep['duration'])}</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
@@ -173,7 +200,7 @@ def build_feed(eps):
     <lastBuildDate>{last_build}</lastBuildDate>
     <generator>build_feed.py</generator>
     <itunes:author>{escape(SHOW['author'])}</itunes:author>
-    <itunes:summary>{escape(SHOW['description'])}</itunes:summary>
+    <itunes:summary>{escape(SHOW['description'])}</itunes:summary>{owner_tag()}
     <itunes:type>episodic</itunes:type>
     <itunes:explicit>false</itunes:explicit>
     <itunes:image href="{COVER_URL}"/>
@@ -194,7 +221,7 @@ def build_feed(eps):
 def build_index(eps):
     cards = []
     for i, ep in enumerate(eps):
-        desc_html = ep.get("description_html") or notes_to_html(ep.get("description", ""))
+        desc_html = episode_html(ep)
         d = pub_datetime(ep).astimezone(JST)
         cards.append(f"""    <article class="episode" id="{html.escape(ep['date'])}">
       <div class="meta">{d:%Y/%m/%d} ・ {hms(ep['duration'])} ・ {int(ep['bytes']) / 1048576:.1f} MB</div>
@@ -246,7 +273,7 @@ def build_index(eps):
 <body>
 <main>
   <header>
-    <img src="cover.png" alt="X Digest Podcast カバーアート" width="160" height="160">
+    <img src="cover.png" alt="もとそのTL読んどいた" width="160" height="160">
     <div>
       <h1>{html.escape(SHOW['title'])}</h1>
       <p class="sub">{html.escape(SHOW['description'])}</p>
@@ -270,7 +297,7 @@ def build_index(eps):
   <h2 style="margin:28px 4px 14px">エピソード一覧（{len(eps)}件）</h2>
 {chr(10).join(cards)}
 
-  <footer>RSS: <a href="feed.xml">{FEED_URL}</a></footer>
+  <footer>RSS: <a href="feed.xml">{FEED_URL}</a><br>カバーの絵のもと：アバター「imiut」（YOYOGI MORI）</footer>
 </main>
 <script>
 document.getElementById('copybtn').addEventListener('click', async function () {{
