@@ -45,7 +45,11 @@ STYLE = """  :root { --bg:#0a0d1a; --card:#121729; --line:#232b45; --text:#e8ecf
   h1 { font-size:1.7rem; margin:0 0 6px; }
   .sub { color:var(--muted); margin:0; }
   section, article { background:rgba(18,23,41,.85); border:1px solid var(--line); border-radius:18px; padding:22px 24px; margin-bottom:20px; }
-  h2 { font-size:1.15rem; margin:4px 0 12px; }
+  h2 { font-size:1.3rem; margin:4px 0 12px; }
+  .notes h3 { font-size:1.15rem; line-height:1.5; margin:32px 0 8px; }
+  .notes h4 { font-size:.95rem; color:var(--muted); margin:16px 0 4px; }
+  .notes ul { margin:0; padding-left:1.3em; }
+  .notes .seek { display:inline-block; padding:4px 0; }
   .feedrow { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
   code.feed { flex:1 1 320px; background:#0b0f1e; border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:.95rem; word-break:break-all; color:#bfe0ff; }
   button, .btn { background:#e6e6e6; color:#141414; border:0; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; font-size:.95rem; text-decoration:none; }
@@ -271,10 +275,71 @@ def build_feed(eps):
         f.write(xml)
 
 
+# 番組ページだけの見せ方。RSS は文字のまま。
+TOC_RE = re.compile(r"(?<=>)((?:\d+:)?\d+:\d\d) [^<]+")
+TOPIC_RE = re.compile(r"<p>(?:■ *)?(?:【(\d+)】|(\d+)\. )([^<]+)(</p>|<br/>)")
+SEEK_SCRIPT = """<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a.seek');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  var p = a.closest('article').querySelector('audio');
+  function go() { p.currentTime = a.hash.slice(3); }
+  document.querySelectorAll('audio').forEach(function (o) { if (o !== p) o.pause(); });
+  if (p.readyState) go(); else p.addEventListener('loadedmetadata', go, { once: true });
+  p.play();
+});
+</script>
+"""
+
+
+def group_sources(text):
+    """話題ごとに出典の行を集め、小見出しとリンクの一覧にする。形が合わない話題はそのまま。"""
+    lists = []
+
+    def pack(sec):
+        if not re.search(r"(?m)^(出典X|一次ソース)", sec):
+            return sec
+        groups = {"出典X": [], "一次ソース": [], "一次ソース・報道": [], "参考": []}
+        keep, label = [], ""
+        for line in map(str.strip, sec.split("\n")):
+            head, http, tail = line.partition("http")
+            tail = http + tail
+            only = http and not re.sub(URL_RE.pattern + r"|（[^）]*）|[\s／/、]", "", tail)
+            if re.fullmatch("(出典X|一次ソース)[:：]", line):
+                label = line[:-1]
+            elif only and (re.search("[:：] *$", head) or label and not head):
+                label = head.rstrip(" :：") or label
+                kind, note = re.match("(出典X|一次ソース(?:・報道)?|参考|)(?:投稿)?(.*)", label).groups()
+                note = f"（{note}）" if note and note[0] != "（" else note
+                for url, own in re.findall(rf"({URL_RE.pattern})\s*(（[^）]*）)?", tail):
+                    u, n = html.escape(url), html.escape(own or note)
+                    groups[kind or "参考"].append(f'<li><a href="{u}">{u}</a>{n}</li>')
+                if "\0" not in keep:
+                    keep += ["", "\0", ""]
+            else:
+                keep.append(line)
+                label = "" if line else label
+        lists.append("\n".join(f"<h4>{k}</h4>\n<ul>{''.join(v)}</ul>" for k, v in groups.items() if v))
+        return "\n".join(keep)
+    text = "".join(map(pack, re.split(r"(?m)^(?=(?:■ *)?(?:【\d+】|\d+\. ))", text)))
+    return re.sub("<p>\0</p>", lambda m: lists.pop(0), notes_to_html(text))
+
+
+def page_notes(ep):
+    def toc(m):
+        t = sum(int(n) * 60 ** i for i, n in enumerate(reversed(m[1].split(":"))))
+        return f'<a class="seek" href="episodes/{ep["date"]}.mp3#t={t}">{m[1]}</a>{m[0][len(m[1]):]}'
+    body = group_sources(ep["description"]) + f"\n<p>{AI_NOTE}</p>"
+    if episode_chapters(ep):
+        body = TOC_RE.sub(toc, body)
+    return TOPIC_RE.sub(lambda m: f"<h3>{m[1] or m[2]}. {m[3]}</h3>" + ("<p>" if m[4] == "<br/>" else ""), body)
+
+
 def build_index(eps):
     cards = []
     for i, ep in enumerate(eps):
-        desc_html = episode_html(ep)
+        desc_html = page_notes(ep)
         d = pub_datetime(ep).astimezone(JST)
         cards.append(f"""    <article class="episode" id="{html.escape(ep['date'])}">
       <div class="meta">{d:%Y/%m/%d} ・ {hms(ep['duration'])} ・ {int(ep['bytes']) / 1048576:.1f} MB</div>
@@ -316,7 +381,7 @@ def build_index(eps):
 
   <footer>RSS: <a href="feed.xml">{FEED_URL}</a><br>カバーの絵のもと：アバター「imiut」（YOYOGI MORI）</footer>
 </main>
-</body>
+{SEEK_SCRIPT}</body>
 </html>
 """
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
