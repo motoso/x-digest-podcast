@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サブスクする | もとそのTL読んどいた（10分でわかる今日のAIニュース）</title>
+<link rel="alternate" type="application/rss+xml" title="もとそのTL読んどいた（10分でわかる今日のAIニュース）" href="feed.xml">
+<link rel="icon" href="cover.png">
+<style>
+  :root { --bg:#0a0d1a; --card:#121729; --line:#232b45; --text:#e8ecf7; --muted:#9aa6c4; --accent:#5aaaff; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(1200px 600px at 10% -10%, #1a2450 0%, transparent 60%), radial-gradient(900px 500px at 110% 20%, #2a1640 0%, transparent 60%), var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif; line-height:1.7; }
+  main { max-width:860px; margin:0 auto; padding:40px 20px 80px; }
+  header { display:flex; gap:24px; align-items:center; flex-wrap:wrap; margin-bottom:28px; }
+  header img { width:160px; height:160px; border-radius:24px; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+  h1 { font-size:1.7rem; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0; }
+  section, article { background:rgba(18,23,41,.85); border:1px solid var(--line); border-radius:18px; padding:22px 24px; margin-bottom:20px; }
+  h2 { font-size:1.15rem; margin:4px 0 12px; }
+  .feedrow { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  code.feed { flex:1 1 320px; background:#0b0f1e; border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:.95rem; word-break:break-all; color:#bfe0ff; }
+  button, .btn { background:#e6e6e6; color:#141414; border:0; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; font-size:.95rem; text-decoration:none; }
+  button:active { transform:translateY(1px); }
+  .actions { margin:16px 0 0; }
+  .actions .btn { display:inline-block; }
+  .apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin-bottom:20px; }
+  .apps .btn:first-child:nth-last-child(odd) { grid-column:1 / -1; }
+  .apps .btn { padding:16px; text-align:center; font-size:1.05rem; }
+  .hint { color:var(--muted); font-size:.9rem; margin:14px 0 0; }
+  .meta { color:var(--muted); font-size:.9rem; }
+  audio { width:100%; margin:6px 0 12px; }
+  details summary { cursor:pointer; color:var(--accent); }
+  .notes a { color:var(--accent); word-break:break-all; }
+  .dl { display:inline-block; margin-top:10px; color:var(--muted); font-size:.9rem; }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; margin-top:30px; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="./"><img src="cover.png" alt="もとそのTL読んどいた（10分でわかる今日のAIニュース）" width="160" height="160"></a>
+    <h1>サブスクする</h1>
+  </header>
+
+  <div class="apps">
+    <a class="btn" href="podcast://motoso.github.io/x-digest-podcast/feed.xml">Apple Podcasts</a>
+    <a class="btn" href="overcast://x-callback-url/add?url=https%3A%2F%2Fmotoso.github.io%2Fx-digest-podcast%2Ffeed.xml">Overcast</a>
+    <a class="btn" href="https://pocketcasts.com/follow/https%3A%2F%2Fmotoso.github.io%2Fx-digest-podcast%2Ffeed.xml">Pocket Casts</a>
+    <a class="btn" href="https://subscribeonandroid.com/motoso.github.io/x-digest-podcast/feed.xml">Android</a>
+  </div>
+
+  <section>
+    <div class="feedrow">
+      <code class="feed" id="feedurl">https://motoso.github.io/x-digest-podcast/feed.xml</code>
+      <button id="copybtn" type="button">RSS URLをコピー</button>
+    </div>
+    <p class="hint">アプリが開かない時は、このURLをアプリの「URLで番組を追加」に貼り付けます。</p>
+  </section>
+</main>
+<script>
+document.getElementById('copybtn').addEventListener('click', async function () {
+  var url = document.getElementById('feedurl').textContent.trim();
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) {
+    var t = document.createElement('textarea'); t.value = url; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); document.body.removeChild(t);
+  }
+  var b = this, old = b.textContent; b.textContent = 'コピーしました ✓';
+  setTimeout(function () { b.textContent = old; }, 1800);
+});
+</script>
+</body>
+</html>

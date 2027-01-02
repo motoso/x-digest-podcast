@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate feed.xml (RSS 2.0 + iTunes) and index.html from episodes.json.
+"""Generate feed.xml (RSS 2.0 + iTunes), index.html and subscribe.html from episodes.json.
 
 Usage: python3 build_feed.py
 """
@@ -9,6 +9,7 @@ import json
 import os
 import re
 from email.utils import format_datetime
+from urllib.parse import quote
 from xml.sax.saxutils import escape, quoteattr
 
 import chapters as chapterlib
@@ -28,10 +29,55 @@ SHOW = {
     "language": "ja",
     # Spotify が確認コードを送る宛先。RSS に載って誰でも読める。None の間は出さない。
     "owner_email": "motosonomoto+podcast@gmail.com",
+    # Spotify の番組ページ（https://open.spotify.com/show/…）。None の間は subscribe.html に出さない。
+    "spotify_url": None,
 }
 
 # AI で作っている事は、音声では言わず、番組と各回の説明に書く。
 AI_NOTE = "この回の台本と音声はAIで作っています。"
+
+STYLE = """  :root { --bg:#0a0d1a; --card:#121729; --line:#232b45; --text:#e8ecf7; --muted:#9aa6c4; --accent:#5aaaff; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(1200px 600px at 10% -10%, #1a2450 0%, transparent 60%), radial-gradient(900px 500px at 110% 20%, #2a1640 0%, transparent 60%), var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif; line-height:1.7; }
+  main { max-width:860px; margin:0 auto; padding:40px 20px 80px; }
+  header { display:flex; gap:24px; align-items:center; flex-wrap:wrap; margin-bottom:28px; }
+  header img { width:160px; height:160px; border-radius:24px; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+  h1 { font-size:1.7rem; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0; }
+  section, article { background:rgba(18,23,41,.85); border:1px solid var(--line); border-radius:18px; padding:22px 24px; margin-bottom:20px; }
+  h2 { font-size:1.15rem; margin:4px 0 12px; }
+  .feedrow { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  code.feed { flex:1 1 320px; background:#0b0f1e; border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:.95rem; word-break:break-all; color:#bfe0ff; }
+  button, .btn { background:#e6e6e6; color:#141414; border:0; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; font-size:.95rem; text-decoration:none; }
+  button:active { transform:translateY(1px); }
+  .actions { margin:16px 0 0; }
+  .actions .btn { display:inline-block; }
+  .apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin-bottom:20px; }
+  .apps .btn:first-child:nth-last-child(odd) { grid-column:1 / -1; }
+  .apps .btn { padding:16px; text-align:center; font-size:1.05rem; }
+  .hint { color:var(--muted); font-size:.9rem; margin:14px 0 0; }
+  .meta { color:var(--muted); font-size:.9rem; }
+  audio { width:100%; margin:6px 0 12px; }
+  details summary { cursor:pointer; color:var(--accent); }
+  .notes a { color:var(--accent); word-break:break-all; }
+  .dl { display:inline-block; margin-top:10px; color:var(--muted); font-size:.9rem; }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; margin-top:30px; }
+  footer a { color:var(--muted); }
+"""
+
+COPY_SCRIPT = """<script>
+document.getElementById('copybtn').addEventListener('click', async function () {
+  var url = document.getElementById('feedurl').textContent.trim();
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) {
+    var t = document.createElement('textarea'); t.value = url; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); document.body.removeChild(t);
+  }
+  var b = this, old = b.textContent; b.textContent = 'コピーしました ✓';
+  setTimeout(function () { b.textContent = old; }, 1800);
+});
+</script>
+"""
 
 URL_RE = re.compile(r"https?://[^\s<>\"'）)]+")
 
@@ -245,30 +291,7 @@ def build_index(eps):
 <link rel="alternate" type="application/rss+xml" title="{html.escape(SHOW['title'], quote=True)}" href="feed.xml">
 <link rel="icon" href="cover.png">
 <style>
-  :root {{ --bg:#0a0d1a; --card:#121729; --line:#232b45; --text:#e8ecf7; --muted:#9aa6c4; --accent:#5aaaff; }}
-  * {{ box-sizing:border-box; }}
-  body {{ margin:0; background:radial-gradient(1200px 600px at 10% -10%, #1a2450 0%, transparent 60%), radial-gradient(900px 500px at 110% 20%, #2a1640 0%, transparent 60%), var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif; line-height:1.7; }}
-  main {{ max-width:860px; margin:0 auto; padding:40px 20px 80px; }}
-  header {{ display:flex; gap:24px; align-items:center; flex-wrap:wrap; margin-bottom:28px; }}
-  header img {{ width:160px; height:160px; border-radius:24px; box-shadow:0 10px 40px rgba(0,0,0,.5); }}
-  h1 {{ font-size:1.7rem; margin:0 0 6px; }}
-  .sub {{ color:var(--muted); margin:0; }}
-  section, article {{ background:rgba(18,23,41,.85); border:1px solid var(--line); border-radius:18px; padding:22px 24px; margin-bottom:20px; }}
-  h2 {{ font-size:1.15rem; margin:4px 0 12px; }}
-  .feedrow {{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }}
-  code.feed {{ flex:1 1 320px; background:#0b0f1e; border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:.95rem; word-break:break-all; color:#bfe0ff; }}
-  button, .btn {{ background:var(--accent); color:#06101f; border:0; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; font-size:.95rem; text-decoration:none; }}
-  button:active {{ transform:translateY(1px); }}
-  ol.how {{ padding-left:1.3em; margin:12px 0; }}
-  ol.how li {{ margin:6px 0; }}
-  .meta {{ color:var(--muted); font-size:.9rem; }}
-  audio {{ width:100%; margin:6px 0 12px; }}
-  details summary {{ cursor:pointer; color:var(--accent); }}
-  .notes a {{ color:var(--accent); word-break:break-all; }}
-  .dl {{ display:inline-block; margin-top:10px; color:var(--muted); font-size:.9rem; }}
-  footer {{ color:var(--muted); font-size:.85rem; text-align:center; margin-top:30px; }}
-  footer a {{ color:var(--muted); }}
-</style>
+{STYLE}</style>
 </head>
 <body>
 <main>
@@ -277,44 +300,80 @@ def build_index(eps):
     <div>
       <h1>{html.escape(SHOW['title'])}</h1>
       <p class="sub">{html.escape(SHOW['description'])}</p>
+      <p class="actions"><a class="btn" href="subscribe.html">サブスクする</a></p>
     </div>
   </header>
 
-  <section>
-    <h2>ポッドキャストをサブスクする</h2>
-    <div class="feedrow">
-      <code class="feed" id="feedurl">{FEED_URL}</code>
-      <button id="copybtn" type="button">RSS URLをコピー</button>
-    </div>
-    <ol class="how">
-      <li><strong>Apple Podcasts</strong>：アプリの「ライブラリ」→「URLで番組をフォロー…」に上のURLを貼り付けます。</li>
-      <li><strong>Pocket Casts</strong>：検索画面に上のURLを貼り付けると番組が表示されるので「購読」します。</li>
-      <li><strong>Overcast</strong>：「＋」→「Add URL」に上のURLを貼り付けます。</li>
-    </ol>
-    <p style="margin-bottom:0"><a class="btn" href="feed.xml">feed.xml を開く</a></p>
-  </section>
-
-  <h2 style="margin:28px 4px 14px">エピソード一覧（{len(eps)}件）</h2>
+  <h2 style="margin:0 4px 14px">エピソード一覧（{len(eps)}件）</h2>
 {chr(10).join(cards)}
 
   <footer>RSS: <a href="feed.xml">{FEED_URL}</a><br>カバーの絵のもと：アバター「imiut」（YOYOGI MORI）</footer>
 </main>
-<script>
-document.getElementById('copybtn').addEventListener('click', async function () {{
-  var url = document.getElementById('feedurl').textContent.trim();
-  try {{ await navigator.clipboard.writeText(url); }}
-  catch (e) {{
-    var t = document.createElement('textarea'); t.value = url; document.body.appendChild(t);
-    t.select(); document.execCommand('copy'); document.body.removeChild(t);
-  }}
-  var b = this, old = b.textContent; b.textContent = 'コピーしました ✓';
-  setTimeout(function () {{ b.textContent = old; }}, 1800);
-}});
-</script>
 </body>
 </html>
 """
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page)
+
+
+def subscribe_links():
+    """(名前, RSS をそのアプリで開くURL)。形の出典は各サービスの案内。"""
+    bare = FEED_URL.removeprefix("https://")
+    encoded = quote(FEED_URL, safe="")
+    links = [
+        # Apple の公式の案内には無い形。開かない時は RSS のURLを貼ってもらう。
+        ("Apple Podcasts", f"podcast://{bare}"),
+        # https://overcast.fm/podcasterinfo
+        ("Overcast", f"overcast://x-callback-url/add?url={encoded}"),
+        # https://support.pocketcasts.com/knowledge-base/linking-to-my-show/
+        ("Pocket Casts", f"https://pocketcasts.com/follow/{encoded}"),
+        # https://www.subscribeonandroid.com/developers/
+        ("Android", f"https://subscribeonandroid.com/{bare}"),
+    ]
+    if SHOW["spotify_url"]:
+        links.insert(0, ("Spotify", SHOW["spotify_url"]))
+    return links
+
+
+def build_subscribe():
+    title = html.escape(SHOW["title"])
+    buttons = "\n".join(
+        f'    <a class="btn" href="{html.escape(url)}">{html.escape(name)}</a>'
+        for name, url in subscribe_links())
+    page = f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サブスクする | {title}</title>
+<link rel="alternate" type="application/rss+xml" title="{title}" href="feed.xml">
+<link rel="icon" href="cover.png">
+<style>
+{STYLE}</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="./"><img src="cover.png" alt="{title}" width="160" height="160"></a>
+    <h1>サブスクする</h1>
+  </header>
+
+  <div class="apps">
+{buttons}
+  </div>
+
+  <section>
+    <div class="feedrow">
+      <code class="feed" id="feedurl">{FEED_URL}</code>
+      <button id="copybtn" type="button">RSS URLをコピー</button>
+    </div>
+    <p class="hint">アプリが開かない時は、このURLをアプリの「URLで番組を追加」に貼り付けます。</p>
+  </section>
+</main>
+{COPY_SCRIPT}</body>
+</html>
+"""
+    with open(os.path.join(ROOT, "subscribe.html"), "w", encoding="utf-8") as f:
         f.write(page)
 
 
@@ -324,9 +383,10 @@ def build_all():
         save_episodes(eps)
     build_feed(eps)
     build_index(eps)
+    build_subscribe()
     return eps
 
 
 if __name__ == "__main__":
     eps = build_all()
-    print(f"built feed.xml and index.html ({len(eps)} episodes)")
+    print(f"built feed.xml, index.html and subscribe.html ({len(eps)} episodes)")

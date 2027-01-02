@@ -64,9 +64,13 @@ def main():
     with open(a.description_file, encoding="utf-8") as f:
         description = f.read().strip()
 
-    if not a.no_commit:
+    if not a.no_commit and not os.environ.get("X_DIGEST_SYNCED"):
         # sync with remote first (ignore failure if there is no upstream yet)
         subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=ROOT)
+        # build_feed はもう読み込んであるので、取り込んだ版で作るために起動し直す
+        sys.stdout.flush()
+        os.execve(sys.executable, [sys.executable, os.path.abspath(__file__), *sys.argv[1:]],
+                  {**os.environ, "X_DIGEST_SYNCED": "1"})
 
     os.makedirs(os.path.join(ROOT, "episodes"), exist_ok=True)
     dest = os.path.join(ROOT, "episodes", f"{date}.mp3")
