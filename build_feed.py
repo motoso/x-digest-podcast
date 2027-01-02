@@ -79,6 +79,13 @@ document.getElementById('copybtn').addEventListener('click', async function () {
 </script>
 """
 
+TITLE_RE = re.compile(r"^(\d{4})[/年](\d{1,2})[/月](\d{1,2})日?\s*(?:Xダイジェスト|もとそのTL読んどいた)\s*[：:]\s*")
+
+
+def episode_title(ep):
+    return TITLE_RE.sub(lambda m: f"{m[1]}/{int(m[2]):02}/{int(m[3]):02}：", ep["title"])
+
+
 URL_RE = re.compile(r"https?://[^\s<>\"'）)]+")
 
 
@@ -216,14 +223,14 @@ def build_feed(eps):
     for ep in eps:
         desc_html = episode_html(ep)
         items.append(f"""    <item>
-      <title>{escape(ep['title'])}</title>
+      <title>{escape(episode_title(ep))}</title>
       <link>{BASE_URL}#{escape(ep['date'])}</link>
       <guid isPermaLink="false">{escape(ep.get('guid') or 'x-digest-podcast-' + ep['date'])}</guid>
       <pubDate>{rfc2822_jst(pub_datetime(ep))}</pubDate>
       <description>{cdata(desc_html)}</description>
       <content:encoded>{cdata(desc_html)}</content:encoded>
       <enclosure url="{escape(feed_audio_url(ep))}" length="{int(ep['bytes'])}" type="audio/mpeg"/>
-      <itunes:title>{escape(ep['title'])}</itunes:title>
+      <itunes:title>{escape(episode_title(ep))}</itunes:title>
       <itunes:duration>{hms(ep['duration'])}</itunes:duration>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:explicit>false</itunes:explicit>
@@ -271,7 +278,7 @@ def build_index(eps):
         d = pub_datetime(ep).astimezone(JST)
         cards.append(f"""    <article class="episode" id="{html.escape(ep['date'])}">
       <div class="meta">{d:%Y/%m/%d} ・ {hms(ep['duration'])} ・ {int(ep['bytes']) / 1048576:.1f} MB</div>
-      <h2>{html.escape(ep['title'])}</h2>
+      <h2>{html.escape(episode_title(ep))}</h2>
       <audio controls preload="{'metadata' if i == 0 else 'none'}" src="episodes/{html.escape(ep['date'])}.mp3"></audio>
       <details {'open' if i == 0 else ''}>
         <summary>ショーノート</summary>
